@@ -9,9 +9,9 @@
 🌐 **官网 / Website:** https://thundom.github.io/navo-player/
 ⬇️ **下载 / Download:** [Releases](../../releases/latest)
 
-**最新版 / Latest: [v1.8.4](../../releases/tag/v1.8.4)** — 默认先播放视频、手动生成字幕。画面或字幕信息区右键 →「开始翻译生成字幕」后才加载模型，并保持播放位置；设置里的字幕规则下可切换为「自动开启符合条件的生成字幕」。旧版可从主菜单「关于 / 检查更新…」一键升级。
+**最新版 / Latest: [v1.8.5](../../releases/tag/v1.8.5)** — 底栏新增「生成字幕」按钮，打开视频后点一下就开始识别和翻译，再点暂停或继续。没有打开视频时显示起始画面（打开文件、打开文件夹、最近播放），首次启动改为三步引导；修复、合并、分割、压缩统一放进主菜单的「视频工具」。旧版可从主菜单「关于 / 检查更新…」一键升级。
 
-Videos now play first with manual subtitle generation by default. Right-click the picture or subtitle status → **Start translation and subtitles** to load the models without restarting playback. An automatic mode following the language rules is available below the subtitle rules in Settings. Existing users can update from **About / Check for updates…**.
+A **Generate subtitles** button in the bottom bar starts recognition and translation with one click once a video plays, and pauses or resumes it. With no video open there is a start screen (open file, open folder, recent videos), the first start is three short steps, and repair, merge, split and compress now live under **Video tools** in the main menu. Existing users can update from **About / Check for updates…**.
 
 | | |
 |---|---|
