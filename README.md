@@ -9,9 +9,9 @@
 🌐 **官网 / Website:** https://thundom.github.io/navo-player/
 ⬇️ **下载 / Download:** [Releases](../../releases/latest)
 
-**最新版 / Latest: [v1.8.8](../../releases/tag/v1.8.8)** — 新增「视频信息」：在播放画面上点右键，查看当前视频的编码、分辨率、帧率、码率、色彩（SDR / HDR10 / HLG / 杜比视界），以及每条音轨和内嵌字幕。起始画面的「最近播放」可以一键关掉（点「不再显示」，可在设置里恢复）；修复起始画面单击空白处就弹出「打开文件」的问题。1.8.7 起，按字幕规则不翻译的视频不再加载翻译模型，没有独立显卡的电脑内置翻译固定用 CPU。旧版可从主菜单「关于 / 检查更新…」一键升级。
+**最新版 / Latest: [v1.8.9](../../releases/tag/v1.8.9)** — 全屏时可以用鼠标退出：把鼠标移到屏幕最上沿，顶部出现标题栏，右上角有「退出全屏」按钮。修复「视频工具」压缩杜比视界 Profile 5 视频后颜色发灰发绿的问题：现在先把颜色换算成 HDR10 再编码（需要显卡支持 Vulkan），结果在各种播放器和电视上颜色正常。1.8.8 起，在播放画面上点右键可以查看「视频信息」（编码、分辨率、帧率、码率、色彩、音轨和内嵌字幕），起始画面的「最近播放」可以一键关掉。旧版可从主菜单「关于 / 检查更新…」一键升级。
 
-New **Video information**: right-click the picture to see the current video's codec, resolution, frame rate, bitrate and colour (SDR / HDR10 / HLG / Dolby Vision), and every audio and embedded subtitle track. The recent videos on the start screen can be turned off in one click (**Don't show**; Settings brings them back), and a single click on the empty start screen no longer opens the Open file dialog. Since 1.8.7 the translation model is not loaded for videos the subtitle rules leave untranslated, and PCs without a discrete graphics card always translate on the CPU. Existing users can update from **About / Check for updates…**.
+Full screen can be left with the mouse: move it to the very top of the screen and the title bar appears, with an **Exit full screen** button at the top right. Fixed: compressing a Dolby Vision Profile 5 video in **Video tools** gave a grey-green picture; the colours are now converted to HDR10 before encoding (needs a graphics card with Vulkan), and the result looks right in any player and on TVs. Since 1.8.8, right-clicking the picture shows **Video information** (codec, resolution, frame rate, bitrate, colour, audio and embedded subtitle tracks), and the recent videos on the start screen can be turned off in one click. Existing users can update from **About / Check for updates…**.
 
 | | |
 |---|---|
