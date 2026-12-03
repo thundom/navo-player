@@ -9,9 +9,9 @@
 🌐 **官网 / Website:** https://thundom.github.io/navo-player/
 ⬇️ **下载 / Download:** [Releases](../../releases/latest)
 
-**最新版 / Latest: [v1.8.6](../../releases/tag/v1.8.6)** — 修复部分电脑上内置翻译引擎一启动就崩溃、无法翻译的问题（系统里的 Visual C++ 运行库较旧时出现，Windows 10 上较常见）：安装包现在自带所需的运行库。1.8.5 起底栏有「生成字幕」按钮，打开视频后点一下就开始识别和翻译；没有打开视频时显示起始画面，修复、合并、分割、压缩统一放在主菜单的「视频工具」。旧版可从主菜单「关于 / 检查更新…」一键升级。
+**最新版 / Latest: [v1.8.8](../../releases/tag/v1.8.8)** — 新增「视频信息」：在播放画面上点右键，查看当前视频的编码、分辨率、帧率、码率、色彩（SDR / HDR10 / HLG / 杜比视界），以及每条音轨和内嵌字幕。起始画面的「最近播放」可以一键关掉（点「不再显示」，可在设置里恢复）；修复起始画面单击空白处就弹出「打开文件」的问题。1.8.7 起，按字幕规则不翻译的视频不再加载翻译模型，没有独立显卡的电脑内置翻译固定用 CPU。旧版可从主菜单「关于 / 检查更新…」一键升级。
 
-Fixes the built-in translation engine crashing at start on some PCs, so nothing was translated (it happened with an older system Visual C++ runtime, common on Windows 10): the installer now carries the runtime it needs. Since 1.8.5 a **Generate subtitles** button in the bottom bar starts recognition and translation with one click once a video plays; with no video open there is a start screen, and repair, merge, split and compress live under **Video tools** in the main menu. Existing users can update from **About / Check for updates…**.
+New **Video information**: right-click the picture to see the current video's codec, resolution, frame rate, bitrate and colour (SDR / HDR10 / HLG / Dolby Vision), and every audio and embedded subtitle track. The recent videos on the start screen can be turned off in one click (**Don't show**; Settings brings them back), and a single click on the empty start screen no longer opens the Open file dialog. Since 1.8.7 the translation model is not loaded for videos the subtitle rules leave untranslated, and PCs without a discrete graphics card always translate on the CPU. Existing users can update from **About / Check for updates…**.
 
 | | |
 |---|---|
