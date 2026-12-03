@@ -9,9 +9,9 @@
 🌐 **官网 / Website:** https://thundom.github.io/navo-player/
 ⬇️ **下载 / Download:** [Releases](../../releases/latest)
 
-**最新版 / Latest: [v1.8.5](../../releases/tag/v1.8.5)** — 底栏新增「生成字幕」按钮，打开视频后点一下就开始识别和翻译，再点暂停或继续。没有打开视频时显示起始画面（打开文件、打开文件夹、最近播放），首次启动改为三步引导；修复、合并、分割、压缩统一放进主菜单的「视频工具」。旧版可从主菜单「关于 / 检查更新…」一键升级。
+**最新版 / Latest: [v1.8.6](../../releases/tag/v1.8.6)** — 修复部分电脑上内置翻译引擎一启动就崩溃、无法翻译的问题（系统里的 Visual C++ 运行库较旧时出现，Windows 10 上较常见）：安装包现在自带所需的运行库。1.8.5 起底栏有「生成字幕」按钮，打开视频后点一下就开始识别和翻译；没有打开视频时显示起始画面，修复、合并、分割、压缩统一放在主菜单的「视频工具」。旧版可从主菜单「关于 / 检查更新…」一键升级。
 
-A **Generate subtitles** button in the bottom bar starts recognition and translation with one click once a video plays, and pauses or resumes it. With no video open there is a start screen (open file, open folder, recent videos), the first start is three short steps, and repair, merge, split and compress now live under **Video tools** in the main menu. Existing users can update from **About / Check for updates…**.
+Fixes the built-in translation engine crashing at start on some PCs, so nothing was translated (it happened with an older system Visual C++ runtime, common on Windows 10): the installer now carries the runtime it needs. Since 1.8.5 a **Generate subtitles** button in the bottom bar starts recognition and translation with one click once a video plays; with no video open there is a start screen, and repair, merge, split and compress live under **Video tools** in the main menu. Existing users can update from **About / Check for updates…**.
 
 | | |
 |---|---|
