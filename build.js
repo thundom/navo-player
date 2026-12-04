@@ -1,12 +1,23 @@
-// Builds the English page and the search-engine files from index.html (Chinese, the source) and en.json.
-// Run after every change to index.html or en.json:   node build.js
-//   - index.html      : only the structured data between <!-- jsonld --> and <!-- /jsonld --> is rewritten
-//   - en/index.html   : the same page with the texts from en.json, its own title, description and links
+// Builds the English page and the search-engine files from cn/index.html (Chinese, the source) and en.json.
+// English is the page at /, Chinese is at /cn/.
+// Run after every change to cn/index.html or en.json:   node build.js
+//   - cn/index.html   : only the structured data between <!-- jsonld --> and <!-- /jsonld --> is rewritten
+//   - index.html      : the same page with the texts from en.json, its own title, description and links
 //   - sitemap.xml     : both pages, dated with the day of the build
 const fs = require("fs"), path = require("path");
 const here = __dirname;
 const BASE = "https://navoplayer.com/";
 const REL = "https://github.com/thundom/navo-player/releases";
+// Donation links ("support the author" under the download buttons and in the footer).
+// A page shows the line only when it has a link; with one link filled in, both pages use it.
+const DONATE = { zh: "", en: "https://buymeacoffee.com/navoplayer" };
+function withDonate(html, lang) {
+  const url = lang === "zh" ? DONATE.zh || DONATE.en : DONATE.en || DONATE.zh;
+  if (url && !/^https:\/\/[^\s"<>]+$/.test(url)) throw new Error("donation link is not an https address: " + url);
+  const blocks = / data-donate-block(?: hidden)?/g, links = /(<a data-donate href=")[^"]*"/g;
+  if ((html.match(blocks) || []).length !== 2 || (html.match(links) || []).length !== 2) throw new Error("the page should have two donation places");
+  return html.replace(blocks, () => " data-donate-block" + (url ? "" : " hidden")).replace(links, (all, a) => a + (url || "#") + '"');
+}
 const EN = JSON.parse(fs.readFileSync(path.join(here, "en.json"), "utf8"));
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const attr = s => esc(s).replace(/"/g, "&quot;");
@@ -21,7 +32,7 @@ function one(html, re, what) {
 
 // Structured data for one language, from the page's own texts.
 function jsonLd(html, lang) {
-  const url = lang === "zh" ? BASE : BASE + "en/";
+  const url = lang === "zh" ? BASE + "cn/" : BASE;
   const title = unesc(one(html, /<title>([^<]*)<\/title>/, "title")[1]);
   const desc = unesc(one(html, /<meta name="description" content="([^"]*)">/, "description")[1]);
   const version = one(html, /data-i18n="d\.winS">v(\d+\.\d+\.\d+)/, "version in d.winS")[1];
@@ -50,7 +61,7 @@ function withJsonLd(html, lang) {
   return html.replace(/<!-- jsonld -->[\s\S]*?<!-- \/jsonld -->/, () => `<!-- jsonld -->\n${jsonLd(html, lang)}\n<!-- /jsonld -->`);
 }
 
-const zhPath = path.join(here, "index.html");
+const zhPath = path.join(here, "cn", "index.html");
 const zhRaw = fs.readFileSync(zhPath, "utf8");
 const eol = zhRaw.includes("\r\n") ? "\r\n" : "\n";
 let zh = zhRaw.replace(/\r\n/g, "\n");
@@ -70,20 +81,21 @@ swap(/<html lang="zh-CN">/, `<html lang="en">`, "html lang");
 swap(/<title>[^<]*<\/title>/, `<title>${esc(EN["meta.title"])}</title>`, "title");
 swap(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${attr(EN["meta.description"])}">`, "description");
 swap(/<meta name="keywords" content="[^"]*">/, `<meta name="keywords" content="${attr(EN["meta.keywords"])}">`, "keywords");
-swap(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${BASE}en/">`, "canonical");
+swap(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${BASE}">`, "canonical");
 swap(/<meta property="og:site_name" content="[^"]*">/, `<meta property="og:site_name" content="${attr(EN["meta.siteName"])}">`, "og:site_name");
 swap(/<meta property="og:locale" content="[^"]*">/, `<meta property="og:locale" content="en_US">`, "og:locale");
-swap(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${BASE}en/">`, "og:url");
+swap(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${BASE}">`, "og:url");
 swap(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${attr(EN["meta.ogTitle"])}">`, "og:title");
 swap(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${attr(EN["meta.ogDescription"])}">`, "og:description");
 swap(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${attr(EN["meta.ogTitle"])}">`, "twitter:title");
 swap(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${attr(EN["meta.ogDescription"])}">`, "twitter:description");
-swap(/<a class="lang-hint"[^>]*>[^<]*<\/a>/, `<a class="lang-hint" id="langHint" href="../" hreflang="zh-CN" lang="zh-CN" hidden>${esc(EN["lang.hint"])}</a>`, "language hint");
-swap(/<a class="lang" id="langBtn"[^>]*>[^<]*<\/a>/, `<a class="lang" id="langBtn" href="../" hreflang="zh-CN" lang="zh-CN">${esc(EN["lang.switch"])}</a>`, "language link");
-// the page sits one folder down: files of the site are one level up
-en = en.replace(/\b(src|href)="(?!https?:|#|mailto:|data:|\.\.\/|\/)([^"]+)"/g, (all, a, p) => `${a}="../${p}"`);
-en = en.replace(/url\("logo\.svg"\)/g, `url("../logo.svg")`);
-en = withJsonLd(en, "en");
+swap(/<a class="lang-hint"[^>]*>[^<]*<\/a>/, `<a class="lang-hint" id="langHint" href="cn/" hreflang="zh-CN" lang="zh-CN" hidden>${esc(EN["lang.hint"])}</a>`, "language hint");
+swap(/<a class="lang" id="langBtn"[^>]*>[^<]*<\/a>/, `<a class="lang" id="langBtn" href="cn/" hreflang="zh-CN" lang="zh-CN">${esc(EN["lang.switch"])}</a>`, "language link");
+// the source page sits one folder down (/cn/); the English page is at the top, next to the site's files
+en = en.replace(/\b(src|href)="\.\.\/([^"]+)"/g, (all, a, p) => `${a}="${p}"`);
+en = en.replace(/url\("\.\.\/logo\.svg"\)/g, `url("logo.svg")`);
+if (/"\.\.\//.test(en.replace(/<script[\s\S]*?<\/script>/g, ""))) throw new Error("a ../ path is left in the English page");
+en = withDonate(withJsonLd(en, "en"), "en");
 
 const unused = Object.keys(EN).filter(k => !used.has(k) && !/^(meta|lang)\./.test(k));
 if (unused.length) console.log("en.json texts with no place in the page:", unused.join(", "));
@@ -93,20 +105,20 @@ const stray = left.filter(s => !/^(中文|本页有中文版|快译全能播放�
 if (stray.length) console.log("Chinese text left in the English page:", stray.slice(0, 10));
 
 // ---------- write ----------
-zh = withJsonLd(zh, "zh");
+zh = withDonate(withJsonLd(zh, "zh"), "zh");
 const out = (file, text) => {
   const full = path.join(here, file), data = text.replace(/\n/g, eol);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   if (fs.existsSync(full) && fs.readFileSync(full, "utf8") === data) return console.log("unchanged", file);
   fs.writeFileSync(full, data); console.log("wrote", file, data.length);
 };
-out("index.html", zh);
-out("en/index.html", en);
+out("cn/index.html", zh);
+out("index.html", en);
 const day = new Date().toISOString().slice(0, 10);
-const alt = `<xhtml:link rel="alternate" hreflang="zh-CN" href="${BASE}"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}en/"/><xhtml:link rel="alternate" hreflang="x-default" href="${BASE}en/"/>`;
+const alt = `<xhtml:link rel="alternate" hreflang="zh-CN" href="${BASE}cn/"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}"/><xhtml:link rel="alternate" hreflang="x-default" href="${BASE}"/>`;
 out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>${BASE}</loc><lastmod>${day}</lastmod>${alt}</url>
-  <url><loc>${BASE}en/</loc><lastmod>${day}</lastmod>${alt}</url>
+  <url><loc>${BASE}cn/</loc><lastmod>${day}</lastmod>${alt}</url>
 </urlset>
 `);

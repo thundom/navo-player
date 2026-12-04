@@ -117,7 +117,7 @@
   "e.r3d": "Skipped. Every rule is configurable in the settings page",
   "d.eyebrow": "Download",
   "d.title": "Make every video speak your language — today",
-  "d.lead": "Free forever for personal use. The installer includes the player and both AI engines; the right models are downloaded for your hardware on first use, and future versions update in one click from inside the app.",
+  "d.lead": "Free for personal use.The installer includes the player and both AI engines; the right models are downloaded for your hardware on first use, and future versions update in one click from inside the app.",
   "d.win": "Windows desktop app",
   "d.winS": "v1.8.9 · installer ~140 MB",
   "d.emby": "Emby plugin",
@@ -215,12 +215,15 @@
   "hl.6c": "<b>Video information on right-click</b>: codec, resolution, frame rate, bitrate and colour at a glance",
   "dv.tagL": "Player without Dolby Vision",
   "dv.tagR": "Navo Player",
-  "dv.cap": "Illustration: computed from the way Dolby Vision Profile 5 encodes colour, not a frame from a film. Drag left and right to compare.",
+  "dv.cap": "Illustration: the left side is computed from the photo on the right the way Dolby Vision Profile 5 encodes colour; it is not a frame from a film. Drag left and right to compare. Photo: Alexandr Nadtoka / Unsplash",
   "dv.altOk": "A Dolby Vision Profile 5 video in Navo Player: correct colours",
-  "dv.altBad": "The same picture in a player without Dolby Vision support: green and purple all over",
+  "dv.altBad": "The same picture in a player without Dolby Vision support: the colours are wrong, with a green sky and pink and purple trees",
   "dv.aria": "Drag left and right to compare the colours of the two players",
   "faq.8q": "Why do Dolby Vision videos look green and purple in other players?",
   "faq.8a": "Dolby Vision Profile 5 stores colour in its own way (IPT-PQ-C2) and needs the dynamic data in the file to bring it back. A player that does not know it shows those numbers as ordinary HDR, so the whole picture turns green and purple. Navo Player restores the colours from the Dolby Vision data when playing; when compressing in Video tools it converts to HDR10 first, and the converted file also looks right in other players and on TVs.",
   "faq.9q": "Can a video that will not open, or freezes halfway, be repaired?",
-  "faq.9a": "Try Video tools → Repair in the main menu: it first checks which parts cannot be played, then you choose to skip them during playback (live repair) or to save the playable parts as a new file. An MP4 / MOV that lost its index completely can be rebuilt using a healthy video from the same source as a reference. The original video is never changed; parts whose data is really gone cannot be brought back."
+  "faq.9a": "Try Video tools → Repair in the main menu: it first checks which parts cannot be played, then you choose to skip them during playback (live repair) or to save the playable parts as a new file. An MP4 / MOV that lost its index completely can be rebuilt using a healthy video from the same source as a reference. The original video is never changed; parts whose data is really gone cannot be brought back.",
+  "don.text": "Enjoying Navo Player? You can buy the author a coffee to keep the updates coming.",
+  "don.btn": "Support the author",
+  "don.foot": "Support the author"
 }
