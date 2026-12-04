@@ -87,6 +87,9 @@ swap(/<meta property="og:locale" content="[^"]*">/, `<meta property="og:locale" 
 swap(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${BASE}">`, "og:url");
 swap(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${attr(EN["meta.ogTitle"])}">`, "og:title");
 swap(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${attr(EN["meta.ogDescription"])}">`, "og:description");
+// each language has its own share image: og-cn.png for the Chinese page, og.png for the English one
+swap(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${BASE}og.png">`, "og:image");
+swap(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${BASE}og.png">`, "twitter:image");
 swap(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${attr(EN["meta.ogTitle"])}">`, "twitter:title");
 swap(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${attr(EN["meta.ogDescription"])}">`, "twitter:description");
 swap(/<a class="lang-hint"[^>]*>[^<]*<\/a>/, `<a class="lang-hint" id="langHint" href="cn/" hreflang="zh-CN" lang="zh-CN" hidden>${esc(EN["lang.hint"])}</a>`, "language hint");

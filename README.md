@@ -2,8 +2,8 @@
 
 <h1 align="center">Navo Player</h1>
 
-<p align="center"><b>The video player that generates subtitles in real time.</b><br>
-Open any video and just watch: AI on your own PC listens to the dialogue and translates it into subtitles while the video plays, with no online service involved.</p>
+<p align="center"><b>One player. Six tools in one.</b><br>
+Navo Player generates and translates subtitles with AI while the video plays, enhances picture and sound, merges, splits and compresses videos, repairs broken files and plays Dolby Vision out of the box. Everything runs on your own PC, with no online service.</p>
 
 <p align="center">
 <a href="https://navoplayer.com/"><b>Website</b></a> ·
