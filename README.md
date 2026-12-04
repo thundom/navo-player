@@ -1,45 +1,217 @@
 <p align="center"><img src="logo.png" width="112" alt="Navo Player"></p>
 
-# 快译全能播放器 Navo Player
+<h1 align="center">Navo Player</h1>
 
-**任何视频，边播边出母语字幕。** 本机 AI 一边识别台词、一边翻译，提前缓冲约 3 分钟，不上传、不订阅、断网可用。
+<p align="center"><b>The video player that generates subtitles in real time.</b><br>
+Open any video and just watch: AI on your own PC listens to the dialogue and translates it into subtitles while the video plays, with no online service involved.</p>
 
-**Navo Player — the player that generates subtitles in real time.** On-device speech recognition and translation while the video plays — no uploads, no subscription, works offline.
+<p align="center">
+<a href="https://navoplayer.com/"><b>Website</b></a> ·
+<a href="https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe"><b>Download for Windows</b></a> ·
+<a href="https://github.com/thundom/navo-player/releases"><b>All releases</b></a> ·
+<a href="https://navoplayer.com/cn/">中文介绍</a>
+</p>
 
-🌐 **官网 / Website:** https://thundom.github.io/navo-player/
-⬇️ **下载 / Download:** [Releases](../../releases/latest)
+Navo Player (Chinese name: 快译全能播放器) is a video player for Windows 10 / 11. Besides playing videos, it:
 
-**最新版 / Latest: [v1.8.9](../../releases/tag/v1.8.9)** — 全屏时可以用鼠标退出：把鼠标移到屏幕最上沿，顶部出现标题栏，右上角有「退出全屏」按钮。修复「视频工具」压缩杜比视界 Profile 5 视频后颜色发灰发绿的问题：现在先把颜色换算成 HDR10 再编码（需要显卡支持 Vulkan），结果在各种播放器和电视上颜色正常。1.8.8 起，在播放画面上点右键可以查看「视频信息」（编码、分辨率、帧率、码率、色彩、音轨和内嵌字幕），起始画面的「最近播放」可以一键关掉。旧版可从主菜单「关于 / 检查更新…」一键升级。
+- **translates subtitles with AI while the video plays**, entirely on your PC
+- **enhances picture and sound**
+- **merges, splits, compresses and converts** video files
+- **repairs broken video files**
+- **plays Dolby Vision Profile 5 in the right colours**
 
-Full screen can be left with the mouse: move it to the very top of the screen and the title bar appears, with an **Exit full screen** button at the top right. Fixed: compressing a Dolby Vision Profile 5 video in **Video tools** gave a grey-green picture; the colours are now converted to HDR10 before encoding (needs a graphics card with Vulkan), and the result looks right in any player and on TVs. Since 1.8.8, right-clicking the picture shows **Video information** (codec, resolution, frame rate, bitrate, colour, audio and embedded subtitle tracks), and the recent videos on the start screen can be turned off in one click. Existing users can update from **About / Check for updates…**.
+It is free for personal use. There are no ads, no account and no subscription.
 
-| | |
+## Download
+
+| | File | Notes |
+|---|---|---|
+| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.8.9, about 140 MB |
+| Emby plugin | [`Emby.AISubtitles.zip`](https://github.com/thundom/navo-player/releases/latest/download/Emby.AISubtitles.zip) | v1.2.0, for Linux / Docker / NAS / Windows |
+| Checksums | [`SHA256SUMS.txt`](https://github.com/thundom/navo-player/releases/latest/download/SHA256SUMS.txt) | SHA-256 of the files above |
+
+**Requirements:** Windows 10 or 11, 64-bit. A dedicated graphics card (NVIDIA, AMD or Intel) makes recognition faster, but it is not required.
+
+The installer contains the player and both AI engines. The models that suit your hardware are downloaded the first time you use them. Later versions install in one click from **About / Check for updates…** inside the app.
+
+**Latest: [v1.8.9](https://github.com/thundom/navo-player/releases/tag/v1.8.9).** Full screen can be left with the mouse: move it to the very top of the screen and the title bar appears, with an **Exit full screen** button at the top right. Fixed: compressing a Dolby Vision Profile 5 video in **Video tools** gave a grey-green picture; the colours are now converted to HDR10 before encoding (needs a graphics card with Vulkan). Since 1.8.8, right-clicking the picture shows **Video information**, and the recent videos on the start screen can be turned off.
+
+## Highlights
+
+### 1. AI subtitle translation while the video plays
+
+Open a video that has no subtitles and start watching. The first subtitles appear within seconds, and about three minutes stay buffered ahead of the playhead, so seeking does not mean waiting. A whole film, or a whole folder of videos, can also be done in advance.
+
+- **Recognises nearly 100 languages.** Whisper speech recognition detects the language from the audio by itself: English, Japanese, Korean, French, German, Spanish, Russian, Thai, Vietnamese and more. The translation goes into Simplified Chinese, Traditional Chinese or English.
+- **Runs locally, with no online service.** Recognition and translation both happen on your PC. Nothing is uploaded, and it works offline.
+- **Subtitles are built into the video file.** The translation and the original are written into the `.mkv` / `.mp4` / `.mov` as subtitle tracks that can be switched on and off. Picture and sound are left exactly as they were.
+- **Copy the file anywhere and the subtitles still work.** Because the subtitles are inside the video file, PotPlayer, VLC, Emby or Plex show them on another computer, an external drive or a NAS. Other formats get a `name.language.srt` file next to the video.
+- **Dual, translated or original in one click.** A small line of the original under each translation is useful for language learners.
+- **Subtitles you make are kept.** Stop halfway and the work is saved; next time it continues from where you were. Move or rename the video on the same PC and its subtitles are still recognised.
+
+### 2. Picture enhancement
+
+- **Smart HD:** adaptive sharpening on the graphics card, high-quality scaling and debanding in Low / Medium / High. It also works with hardware decoding.
+- **Picture presets:** Normal / Vivid / Cinema / Game, with brightness, contrast, saturation and hue to fine-tune.
+- **Black bars and aspect ratio:** automatic letterbox cropping, common ratios, zoom and flip.
+
+### 3. Audio enhancement
+
+- **Dialogue boost / night mode:** quiet lines become clear and explosions stop being harsh.
+- **Voice boost, deep bass and surround:** a wider sound on headphones and ordinary speakers.
+- **Volume up to 200%**, and an audio delay setting to fix sound that is out of sync.
+
+### 4. Video editing: merge, split, compress, convert
+
+**Video tools** in the main menu take care of everyday trimming and tidying. The original video is never changed.
+
+- **Merge:** join several videos into one.
+- **Split:** by length, by size, or into equal parts.
+- **Compress:** re-encode to H.265 or AV1 for a much smaller file at the same clarity.
+- **Convert:** changing only the container needs no re-encoding and is quick.
+
+### 5. Repair broken video files
+
+For videos from an interrupted download or recording that will not open, freeze halfway or show a garbled picture.
+
+- **Check first:** finds the parts that cannot be played. This only reads the file.
+- **Live repair:** playback skips the damaged parts by itself and writes nothing.
+- **Repair and save:** the playable content is saved next to the video as a new `_fixed` file, without re-encoding.
+- **Deep repair:** an MP4 / MOV that lost its index and will not open at all is rebuilt with the help of a healthy video from the same source.
+
+Parts whose data is really gone cannot be brought back.
+
+### 6. Dolby Vision, played in the right colours
+
+Dolby Vision Profile 5 videos (common in streaming sources) store colour in their own way (IPT-PQ-C2). A player that does not support it shows the numbers as ordinary HDR, so the whole picture turns green and purple. Navo Player restores the colours from the Dolby Vision data in the file.
+
+| A player without Dolby Vision | Navo Player |
 |---|---|
-| 🪟 Windows 桌面版 / desktop app | `NavoPlayer-Setup.exe` |
-| 📺 Emby 插件 / plugin | `Emby.AISubtitles.zip` |
+| <img src="img/dolby-vision-unsupported.jpg" width="400" alt="The same picture in a player without Dolby Vision support: a green sky and pink trees"> | <img src="img/dolby-vision-correct.jpg" width="400" alt="A Dolby Vision Profile 5 video in Navo Player: correct colours"> |
 
-> 1.5.2 起中文名由「边播边译」改为「快译全能播放器」。从旧版升级：直接安装新版，设置、播放记录和模型会自动迁移，然后可以在 Windows「设置 → 应用」里卸载旧的「边播边译」。
-> From 1.5.2 the app is installed as Navo Player. Upgrading from 1.5.1: install the new version (settings, history and models move over automatically), then uninstall the old "边播边译 Navo Player" entry in Windows Settings → Apps.
+*Illustration: the left picture is computed from the photo on the right the way Dolby Vision Profile 5 encodes colour. It is not a frame from a film. Photo: Alexandr Nadtoka / Unsplash.*
 
-## 主要功能 / Highlights
+- **Just play:** the colours are right as soon as the video opens, with no plugin to install.
+- **Compressing keeps the colours:** Video tools convert these videos to HDR10 first, so the result also looks right in other players and on TVs (needs a graphics card with Vulkan).
+- **Video information on right-click:** codec, resolution, frame rate, bitrate and colour at a glance.
 
-- 边播边译：进度条显示已识别 / 已翻译的区段 · Translate while playing, with recognized/translated ranges on the progress bar
-- 本机运行：whisper.cpp 语音识别（显卡 Vulkan 或 CPU）+ 腾讯混元 Hy-MT2 离线翻译，也支持 DeepSeek · Runs locally: whisper.cpp + offline Hunyuan Hy-MT2, DeepSeek optional
-- 双语 / 译文 / 原文切换，字幕可复用（.srt）· Dual / translated / original, reusable .srt files
-- 文件夹批量生成、断点续做、资源管理器右键菜单 · Folder batch with resume, Explorer context menu
-- 仿 PotPlayer 的极简界面，秒播；字幕字体 / 颜色 / 位置随心调 · Clean PotPlayer-style UI with instant play; subtitle font / color / position
-- 播放列表、播放历史、收藏；画质模板、智能高清、去黑边、画面比例、变速、对白增强 · Playlists, history, favorites; picture presets, Smart HD, black-bar removal, aspect ratios, speed, dialogue boost
-- 一键在线升级：主菜单「关于 / 检查更新…」，安装包自动校验 · One-click updates from "About / Check for updates…", with installer verification
-- Emby 插件：新片入库按规则自动生成字幕 · Emby plugin: auto-subtitles new library items by rules
-- 界面：简体 / 繁體 / English / 日本語 · UI in Simplified/Traditional Chinese, English, Japanese
+## More features
 
-## 系统要求 / Requirements
+- **Instant play.** Videos start immediately. The AI engines load in the background and recognise a short piece around the playhead first.
+- **Progress you can see.** The progress bar shows which parts are recognised (blue) and translated (green).
+- **Subtitle styling.** Font, size, colours, outline, shadow and a translucent box, with four one-click templates. Subtitles can be moved up or down to avoid subtitles burned into the picture (Ctrl+↑ / ↓).
+- **Folder batch.** Tick, sort, pause and resume, even after a restart. Right-click any folder in Explorer to start.
+- **Playlists, history and favourites.** Drop a folder in to make a playlist that plays on automatically. History remembers where you stopped.
+- **Player basics.** 0.5× to 3× speed, A-B loop, screenshots, frame step, always on top, drag the window from anywhere, double-click to pause, mouse wheel for volume.
+- **Interface languages:** English, Simplified Chinese, Traditional Chinese and Japanese.
+- **One-click updates.** The installer is checked against the SHA-256 published with the release, the player reopens afterwards, and your settings and subtitles stay.
 
-Windows 10 / 11 64 位 / 64-bit. 有独立显卡更快，没有也能用 · A dedicated GPU (NVIDIA / AMD / Intel) is faster but not required.
+## How the live translation works
 
-## 许可 / License
+1. **Read ahead.** FFmpeg decodes only the audio, 40 seconds at a time, ahead of the playhead.
+2. **Find the speech.** Silero VAD skips music and silence and cuts at natural pauses, which reduces made-up text.
+3. **Recognise and translate.** Whisper transcribes. Tencent Hunyuan Hy-MT2 (built in, offline) or DeepSeek (optional, online) translates with context, so names stay consistent.
+4. **Show.** Subtitles refresh on screen as they arrive. After a seek, the new position is filled in within seconds.
 
-**个人免费使用，禁止商业用途。** 详见 [LICENSE.md](LICENSE.md)。
-**Free for personal use; commercial use is prohibited.** See [LICENSE.md](LICENSE.md).
+Reading a local file ahead of time is why the result is more accurate than live captions, and faster than generating a whole file before watching.
 
-随附的开源组件遵循各自的许可证 · Bundled open-source components remain under their own licenses.
+### Speed
+
+| Hardware | Recognition speed | A whole 2-hour film |
+|---|---|---|
+| RTX 5090, large-v3-turbo model | 15–40× real time (measured) | about 3–8 min |
+| 8 GB-class graphics card | 8–15× | about 10–15 min |
+| CPU with 8 or more cores, small model | 4–10× | about 20–40 min |
+| Low-power CPU | 1–3× | 1 hour or more (generate ahead) |
+
+Only the first row was measured; treat the others as a rough guide. The app checks your hardware on first start and picks suitable settings.
+
+### Translation engines
+
+| Engine | Where it runs | Notes |
+|---|---|---|
+| Tencent Hunyuan Hy-MT2 | On your PC | Built in. A dedicated translation model that handles everyday dialogue well. |
+| Hunyuan 7B | On your PC | Optional. Better with names, slang and long sentences. |
+| DeepSeek API | Online | Optional. Only the subtitle text is sent, never video or audio. Costs a few cents per film. |
+
+## Emby plugin
+
+The plugin adds subtitles to new items in an Emby library automatically. It works on a NAS without a graphics card: recognition runs on the CPU, translation uses the built-in offline model or DeepSeek, or it can borrow the graphics card of a PC on your network that runs Navo Player.
+
+It only works when needed, and every rule can be changed on the settings page:
+
+- **English films:** skipped if English subtitles exist; otherwise English subtitles are created.
+- **Foreign films:** Chinese subtitles are created when missing; an existing English subtitle is simply translated.
+- **Chinese films:** skipped.
+
+## Privacy
+
+- Speech recognition and the built-in translation run on your PC. Your videos and audio are never uploaded.
+- Only if you choose an online translation service such as DeepSeek is the subtitle text sent to that service.
+- There is no account and no sign-in.
+
+## FAQ
+
+**Is it really free?**
+Yes, for personal use: no ads, no account, no time limits. Commercial use is not allowed (see [License](#license)).
+
+**Do I need a graphics card?**
+No. A CPU with 8 or more cores handles live translation. On weaker CPUs, generate the subtitles for the whole film ahead of time.
+
+**Can other players use the subtitles?**
+Yes. By default they go inside `.mkv` / `.mp4` videos as switchable subtitle tracks (translation and original), which PotPlayer, VLC, mpv, Emby and Plex show directly.
+
+**How do I update?**
+Main menu → **About / Check for updates…** → **Check for updates**, then **Download and install**. You can also download the latest installer and install over the top.
+
+**Why do Dolby Vision videos look green and purple in other players?**
+See [Dolby Vision, played in the right colours](#6-dolby-vision-played-in-the-right-colours) above.
+
+**The app used to have another name?**
+Its Chinese name changed from 边播边译 to 快译全能播放器 in 1.5.2; the English name is still Navo Player. When upgrading from 1.5.1, install the new version (settings, history and models move over automatically), then uninstall the old "边播边译 Navo Player" entry in Windows Settings → Apps.
+
+## Support the author
+
+Navo Player is built in my spare time. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/navoplayer). It helps pay for the domain and keeps the updates coming.
+
+## About this repository
+
+This repository holds the website ([navoplayer.com](https://navoplayer.com/)), the releases and the issue tracker. The source code of the application is not published here. The "Source code" archives that GitHub attaches to each release contain the website files only.
+
+Bug reports and suggestions are welcome in [Issues](https://github.com/thundom/navo-player/issues).
+
+## License
+
+**Free for personal use; commercial use is prohibited.** The full terms are in [LICENSE.md](LICENSE.md).
+
+You may:
+
+- install and use it free of charge on your own computers
+- create and keep subtitles for personal viewing
+- use the Emby plugin on your home media server
+
+You may not:
+
+- use it commercially, including inside a company or organisation
+- sell, rent, distribute it for a fee or bundle it with a commercial product
+- redistribute it with the copyright notices removed
+
+For commercial licensing, contact the author through [Issues](https://github.com/thundom/navo-player/issues).
+
+### Third-party components
+
+Navo Player is built on open-source software. Each component stays under its own licence, and the limits above do not apply to the components themselves.
+
+| Component | Used for | Licence |
+|---|---|---|
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Speech recognition engine | MIT |
+| [Whisper.net](https://github.com/sandrohanea/whisper.net) | .NET wrapper for whisper.cpp | MIT |
+| OpenAI Whisper models | Speech recognition models (downloaded on first use) | MIT |
+| Silero VAD | Speech detection | MIT |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Engine for the built-in translation | MIT |
+| [Tencent Hunyuan Hy-MT2](https://github.com/Tencent-Hunyuan/Hy-MT2) | Built-in offline translation model | Apache-2.0 |
+| [mpv](https://github.com/mpv-player/mpv) | Video playback | GPL-2.0-or-later |
+| [FFmpeg](https://ffmpeg.org/download.html) | Audio decoding and video tools | GPL-3.0-or-later (this build) |
+| [untrunc](https://github.com/anthwlock/untrunc) | Rebuilding the index of broken MP4 / MOV files | GPL-2.0 |
+
+mpv, FFmpeg and untrunc are shipped unmodified as separate programs in the `tools` folder of the installation; their source code is available at the links above. The complete list is in `THIRD-PARTY-NOTICES.txt` in the installation folder.
