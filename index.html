@@ -318,10 +318,15 @@ footer a:hover { color: var(--fg); }
 .lang-hint[hidden] { display: none; }
 
 /* ---------- 亮点 ---------- */
-.hl-nav { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 30px auto 0; max-width: 940px; }
-.hl-nav a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14.5px; font-weight: 600; box-shadow: var(--shadow); transition: transform .2s, border-color .2s; }
+.hl-nav { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 34px auto 0; max-width: 1000px; text-align: left; }
+.hl-nav a { display: flex; align-items: flex-start; gap: 12px; height: 100%; padding: 15px 16px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .2s, border-color .2s; }
 .hl-nav a:hover { transform: translateY(-2px); border-color: var(--accent); }
-.hl-nav a.first { background: var(--fg); color: #fff; border-color: var(--fg); }
+.hl-nav a.first { border-color: rgba(91,75,255,.55); box-shadow: 0 0 0 3px rgba(91,75,255,.1), var(--shadow); }
+.hl-nav .ci { font-size: 22px; line-height: 1.25; }
+.hl-nav b { display: block; font-size: 15.5px; line-height: 1.35; }
+.hl-nav small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: var(--dim); }
+@media (max-width: 900px) { .hl-nav { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .hl-nav { grid-template-columns: 1fr; } }
 .hl { margin-top: 22px; padding: 38px; border-radius: 26px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); scroll-margin-top: 84px; }
 .hl-no { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--accent); background: rgba(91,75,255,.09); padding: 4px 11px; border-radius: 999px; }
 .hl h3 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; letter-spacing: -.02em; margin-top: 14px; line-height: 1.2; }
@@ -406,8 +411,8 @@ footer a:hover { color: var(--fg); }
 <header class="hero" id="top">
   <div class="wrap">
     <div class="pill reveal"><span class="dot"></span><span data-i18n="hero.pill">v1.8.9: leave full screen with the mouse · Dolby Vision compression colours fixed · video information on right-click</span></div>
-    <h1 class="reveal"><span class="h1-brand" data-i18n="hero.brand">Navo Player · the video player that translates subtitles with AI</span><span data-i18n="hero.t1">The player that</span><br><span class="grad" data-i18n="hero.t2">generates subtitles in real time.</span></h1>
-    <p class="sub reveal" data-i18n="hero.sub">Open a video and just watch: on-device AI listens to the dialogue and translates it into subtitles, with no online service involved. The same player also enhances picture and sound, merges, splits and compresses videos, repairs broken files and plays Dolby Vision in the right colours.</p>
+    <h1 class="reveal"><span class="h1-brand" data-i18n="hero.brand">Navo Player · the all-in-one video player with AI subtitle translation</span><span data-i18n="hero.t1">One player.</span><br><span class="grad" data-i18n="hero.t2">Six tools in one.</span></h1>
+    <p class="sub reveal" data-i18n="hero.sub">Generates and translates subtitles with AI, sharpens picture and sound, merges, splits and compresses videos, repairs broken files and plays Dolby Vision out of the box. Everything runs on your own PC, with no online service.</p>
     <div class="cta reveal">
       <a class="btn primary dl-link" href="#download">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
@@ -419,12 +424,12 @@ footer a:hover { color: var(--fg); }
       <span data-i18n="hero.m1">Free for personal use</span><span data-i18n="hero.m2">Runs without a GPU</span><span data-i18n="hero.m3">Offline translation</span><span data-i18n="hero.m4">Windows 10 / 11</span>
     </div>
     <ul class="hl-nav reveal">
-      <li><a class="first" href="#hl-translate">💬 <span data-i18n="hn.1">Automatic subtitle translation</span></a></li>
-      <li><a href="#hl-video">🎬 <span data-i18n="hn.2">Picture enhancement</span></a></li>
-      <li><a href="#hl-audio">🔊 <span data-i18n="hn.3">Audio enhancement</span></a></li>
-      <li><a href="#hl-edit">✂️ <span data-i18n="hn.4">Video editing</span></a></li>
-      <li><a href="#hl-repair">🛠️ <span data-i18n="hn.5">Repair broken files</span></a></li>
-      <li><a href="#hl-dolby">🌈 <span data-i18n="hn.6">Correct Dolby Vision colours</span></a></li>
+      <li><a class="first" href="#hl-translate"><span class="ci">💬</span><span><b data-i18n="hn.1">AI subtitles, generated and translated</b><small data-i18n="hn.1d">While you watch, or a whole film or a whole folder in one batch</small></span></a></li>
+      <li><a href="#hl-video"><span class="ci">🎬</span><span><b data-i18n="hn.2">Picture enhancement</b><small data-i18n="hn.2d">Smart HD sharpening and debanding, automatic black-bar removal</small></span></a></li>
+      <li><a href="#hl-audio"><span class="ci">🔊</span><span><b data-i18n="hn.3">Audio enhancement</b><small data-i18n="hn.3d">Dialogue boost, night mode, surround, volume up to 200%</small></span></a></li>
+      <li><a href="#hl-edit"><span class="ci">✂️</span><span><b data-i18n="hn.4">Merge, split, compress, convert</b><small data-i18n="hn.4d">Compress to H.265 / AV1; the original video is never changed</small></span></a></li>
+      <li><a href="#hl-repair"><span class="ci">🛠️</span><span><b data-i18n="hn.5">Repair broken videos</b><small data-i18n="hn.5d">Files that will not open or freeze halfway: check first, then repair</small></span></a></li>
+      <li><a href="#hl-dolby"><span class="ci">🌈</span><span><b data-i18n="hn.6">Dolby Vision built in</b><small data-i18n="hn.6d">Profile 5 opens in the right colours, with no plugin to install</small></span></a></li>
     </ul>
 
     <div class="stage reveal">
