@@ -21,6 +21,8 @@ Copyright © 2026 the Navo Player author. All rights reserved.
 
 如需商业授权，请通过 GitHub Issues 联系作者。
 
+**版本与变更：** 本协议只适用于随它一同发布的这个版本。以后的版本可能调整功能、价格和许可条款，部分功能可能改为收费；届时以新版本所附的协议为准。你已经取得的版本，可以继续按取得时的协议使用。
+
 **第三方组件：** 本软件随附的开源组件（whisper.cpp、Whisper.net、llama.cpp、mpv、FFmpeg、Silero VAD 等）以及首次使用时下载的模型（OpenAI Whisper、腾讯混元 Hy-MT2 等）各自遵循其原始的开源许可证。本协议的限制不适用于这些组件本身，详见安装目录中的 THIRD-PARTY-NOTICES。
 
 **免责声明：** 本软件按"现状"提供，不附带任何明示或默示的担保。作者不对使用本软件造成的任何损失负责。请仅在你有权观看和处理的视频上使用本软件。
@@ -42,6 +44,8 @@ This agreement covers the Navo Player desktop application (formerly Subtitle Stu
 3. Modify, decompile, or redistribute the Software with copyright notices removed.
 
 For commercial licensing, contact the author via GitHub Issues.
+
+**Versions and changes:** This agreement applies only to the version of the Software it is distributed with. Later versions may change features, pricing and licence terms, and some features may become paid; the agreement that comes with a later version applies to that version. You may keep using a version you already obtained under the terms it came with.
 
 **Third-party components:** Open-source components bundled with the Software (whisper.cpp, Whisper.net, llama.cpp, mpv, FFmpeg, Silero VAD, etc.) and models downloaded on first use (OpenAI Whisper, Tencent Hunyuan Hy-MT2, etc.) remain under their own original licenses. The restrictions in this agreement do not apply to those components themselves; see THIRD-PARTY-NOTICES in the installation folder.
 

@@ -3,7 +3,7 @@
 <h1 align="center">Navo Player</h1>
 
 <p align="center"><b>One player. Six tools in one.</b><br>
-Navo Player generates and translates subtitles with AI while the video plays, enhances picture and sound, merges, splits and compresses videos, repairs broken files and plays Dolby Vision out of the box. Everything runs on your own PC, with no online service.</p>
+Navo Player generates and translates subtitles with AI while the video plays, enhances picture and sound, merges, splits and compresses videos, repairs broken files and plays Dolby Vision videos in the right colours. Everything runs on your own PC, with no online service.</p>
 
 <p align="center">
 <a href="https://navoplayer.com/"><b>Website</b></a> ·
@@ -215,3 +215,7 @@ Navo Player is built on open-source software. Each component stays under its own
 | [untrunc](https://github.com/anthwlock/untrunc) | Rebuilding the index of broken MP4 / MOV files | GPL-2.0 |
 
 mpv, FFmpeg and untrunc are shipped unmodified as separate programs in the `tools` folder of the installation; their source code is available at the links above. The complete list is in `THIRD-PARTY-NOTICES.txt` in the installation folder.
+
+### Trademarks
+
+Dolby and Dolby Vision are trademarks of Dolby Laboratories. Navo Player is not affiliated with, certified by or endorsed by Dolby Laboratories.
