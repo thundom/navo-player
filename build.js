@@ -5,7 +5,7 @@
 //   - sitemap.xml     : both pages, dated with the day of the build
 const fs = require("fs"), path = require("path");
 const here = __dirname;
-const BASE = "https://thundom.github.io/navo-player/";
+const BASE = "https://navoplayer.com/";
 const REL = "https://github.com/thundom/navo-player/releases";
 const EN = JSON.parse(fs.readFileSync(path.join(here, "en.json"), "utf8"));
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
