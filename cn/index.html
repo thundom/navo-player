@@ -318,10 +318,15 @@ footer a:hover { color: var(--fg); }
 .lang-hint[hidden] { display: none; }
 
 /* ---------- 亮点 ---------- */
-.hl-nav { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 30px auto 0; max-width: 940px; }
-.hl-nav a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14.5px; font-weight: 600; box-shadow: var(--shadow); transition: transform .2s, border-color .2s; }
+.hl-nav { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 34px auto 0; max-width: 1000px; text-align: left; }
+.hl-nav a { display: flex; align-items: flex-start; gap: 12px; height: 100%; padding: 15px 16px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .2s, border-color .2s; }
 .hl-nav a:hover { transform: translateY(-2px); border-color: var(--accent); }
-.hl-nav a.first { background: var(--fg); color: #fff; border-color: var(--fg); }
+.hl-nav a.first { border-color: rgba(91,75,255,.55); box-shadow: 0 0 0 3px rgba(91,75,255,.1), var(--shadow); }
+.hl-nav .ci { font-size: 22px; line-height: 1.25; }
+.hl-nav b { display: block; font-size: 15.5px; line-height: 1.35; }
+.hl-nav small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: var(--dim); }
+@media (max-width: 900px) { .hl-nav { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .hl-nav { grid-template-columns: 1fr; } }
 .hl { margin-top: 22px; padding: 38px; border-radius: 26px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); scroll-margin-top: 84px; }
 .hl-no { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--accent); background: rgba(91,75,255,.09); padding: 4px 11px; border-radius: 999px; }
 .hl h3 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; letter-spacing: -.02em; margin-top: 14px; line-height: 1.2; }
@@ -406,8 +411,8 @@ footer a:hover { color: var(--fg); }
 <header class="hero" id="top">
   <div class="wrap">
     <div class="pill reveal"><span class="dot"></span><span data-i18n="hero.pill">v1.8.9 全屏可用鼠标退出 · 杜比视界压缩颜色修复 · 右键查看视频信息</span></div>
-    <h1 class="reveal"><span class="h1-brand" data-i18n="hero.brand">快译全能播放器 Navo Player · AI 自动翻译字幕的视频播放器</span><span data-i18n="hero.t1">任何视频，</span><br><span class="grad" data-i18n="hero.t2">边播边出母语字幕</span></h1>
-    <p class="sub reveal" data-i18n="hero.sub">打开视频就能看：本机 AI 一边听台词、一边翻译成字幕，不依赖任何网络服务。同一个播放器还能增强画质和声音、合并分割压缩视频、修复损坏的文件，并把杜比视界播成正确的颜色。</p>
+    <h1 class="reveal"><span class="h1-brand" data-i18n="hero.brand">快译全能播放器 Navo Player · AI 翻译字幕的全能视频播放器</span><span data-i18n="hero.t1">一个播放器，</span><br><span class="grad" data-i18n="hero.t2">顶六个软件</span></h1>
+    <p class="sub reveal" data-i18n="hero.sub">AI 自动生成并翻译字幕，增强画质和声音，合并、拆分、压缩视频，修复损坏的文件，自带杜比视界播放。全部在你自己的电脑上完成，不依赖任何网络服务。</p>
     <div class="cta reveal">
       <a class="btn primary dl-link" href="#download">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
@@ -419,12 +424,12 @@ footer a:hover { color: var(--fg); }
       <span data-i18n="hero.m1">个人免费使用</span><span data-i18n="hero.m2">无需显卡也能跑</span><span data-i18n="hero.m3">离线翻译</span><span data-i18n="hero.m4">Windows 10 / 11</span>
     </div>
     <ul class="hl-nav reveal">
-      <li><a class="first" href="#hl-translate">💬 <span data-i18n="hn.1">自动翻译字幕</span></a></li>
-      <li><a href="#hl-video">🎬 <span data-i18n="hn.2">画质增强</span></a></li>
-      <li><a href="#hl-audio">🔊 <span data-i18n="hn.3">音频增强</span></a></li>
-      <li><a href="#hl-edit">✂️ <span data-i18n="hn.4">视频编辑</span></a></li>
-      <li><a href="#hl-repair">🛠️ <span data-i18n="hn.5">修复坏文件</span></a></li>
-      <li><a href="#hl-dolby">🌈 <span data-i18n="hn.6">杜比视界正确颜色</span></a></li>
+      <li><a class="first" href="#hl-translate"><span class="ci">💬</span><span><b data-i18n="hn.1">AI 生成并翻译字幕</b><small data-i18n="hn.1d">边看边出字幕，也能整片、整个文件夹批量生成</small></span></a></li>
+      <li><a href="#hl-video"><span class="ci">🎬</span><span><b data-i18n="hn.2">画质增强</b><small data-i18n="hn.2d">智能高清：锐化、去色带，自动去黑边</small></span></a></li>
+      <li><a href="#hl-audio"><span class="ci">🔊</span><span><b data-i18n="hn.3">音频增强</b><small data-i18n="hn.3d">对白增强、夜间模式、环绕，音量可到 200%</small></span></a></li>
+      <li><a href="#hl-edit"><span class="ci">✂️</span><span><b data-i18n="hn.4">合并、拆分、压缩、转格式</b><small data-i18n="hn.4d">压成 H.265 / AV1，原视频不会被改动</small></span></a></li>
+      <li><a href="#hl-repair"><span class="ci">🛠️</span><span><b data-i18n="hn.5">修复损坏的视频</b><small data-i18n="hn.5d">打不开、播到一半卡住的文件，先检查再修复</small></span></a></li>
+      <li><a href="#hl-dolby"><span class="ci">🌈</span><span><b data-i18n="hn.6">自带杜比视界播放</b><small data-i18n="hn.6d">Profile 5 打开就是正确的颜色，不用装插件</small></span></a></li>
     </ul>
 
     <div class="stage reveal">
