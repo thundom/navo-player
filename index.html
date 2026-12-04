@@ -257,6 +257,7 @@ details p { color: var(--dim); margin-top: 10px; font-size: 15px; max-width: 860
 footer { margin-top: 110px; padding: 40px 0 50px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 30px; justify-content: space-between; }
 footer a:hover { color: var(--fg); }
+footer .tm { flex-basis: 100%; font-size: 12px; opacity: .85; }
 
 
 /* ---------- v1.5 播放器（仿 PotPlayer）---------- */
@@ -412,7 +413,7 @@ footer a:hover { color: var(--fg); }
   <div class="wrap">
     <div class="pill reveal"><span class="dot"></span><span data-i18n="hero.pill">v1.8.9: leave full screen with the mouse · Dolby Vision compression colours fixed · video information on right-click</span></div>
     <h1 class="reveal"><span class="h1-brand" data-i18n="hero.brand">Navo Player · the all-in-one video player with AI subtitle translation</span><span data-i18n="hero.t1">One player.</span><br><span class="grad" data-i18n="hero.t2">Six tools in one.</span></h1>
-    <p class="sub reveal" data-i18n="hero.sub">Generates and translates subtitles with AI, sharpens picture and sound, merges, splits and compresses videos, repairs broken files and plays Dolby Vision out of the box. Everything runs on your own PC, with no online service.</p>
+    <p class="sub reveal" data-i18n="hero.sub">Generates and translates subtitles with AI, sharpens picture and sound, merges, splits and compresses videos, repairs broken files and plays Dolby Vision videos in the right colours. Everything runs on your own PC, with no online service.</p>
     <div class="cta reveal">
       <a class="btn primary dl-link" href="#download">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
@@ -429,7 +430,7 @@ footer a:hover { color: var(--fg); }
       <li><a href="#hl-audio"><span class="ci">🔊</span><span><b data-i18n="hn.3">Audio enhancement</b><small data-i18n="hn.3d">Dialogue boost, night mode, surround, volume up to 200%</small></span></a></li>
       <li><a href="#hl-edit"><span class="ci">✂️</span><span><b data-i18n="hn.4">Merge, split, compress, convert</b><small data-i18n="hn.4d">Compress to H.265 / AV1; the original video is never changed</small></span></a></li>
       <li><a href="#hl-repair"><span class="ci">🛠️</span><span><b data-i18n="hn.5">Repair broken videos</b><small data-i18n="hn.5d">Files that will not open or freeze halfway: check first, then repair</small></span></a></li>
-      <li><a href="#hl-dolby"><span class="ci">🌈</span><span><b data-i18n="hn.6">Dolby Vision built in</b><small data-i18n="hn.6d">Profile 5 opens in the right colours, with no plugin to install</small></span></a></li>
+      <li><a href="#hl-dolby"><span class="ci">🌈</span><span><b data-i18n="hn.6">Dolby Vision videos, right colours</b><small data-i18n="hn.6d">Profile 5 opens in the right colours, with no plugin to install</small></span></a></li>
     </ul>
 
     <div class="stage reveal">
@@ -712,6 +713,7 @@ footer a:hover { color: var(--fg); }
     <div>© 2026 <span data-i18n="brand">Navo Player</span> ·<span data-i18n="foot.lic">Personal, non-commercial use only</span></div>
     <div data-i18n="foot.oss">Built on open source: whisper.cpp · Whisper.net · llama.cpp · Tencent Hunyuan Hy-MT2 · mpv · FFmpeg · Silero VAD (each under its own license)</div>
     <div><a id="ghLink" href="https://github.com/thundom/navo-player">GitHub</a> · <a href="https://github.com/thundom/navo-player/releases">Releases</a><span data-donate-block> · <a data-donate href="https://buymeacoffee.com/navoplayer" target="_blank" rel="noopener"><span data-i18n="don.foot">Support the author</span> ♥</a></span></div>
+    <div class="tm" data-i18n="foot.tm">Dolby and Dolby Vision are trademarks of Dolby Laboratories. Navo Player is not affiliated with, certified by or endorsed by Dolby Laboratories.</div>
   </div>
 </footer>
 

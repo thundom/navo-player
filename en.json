@@ -8,7 +8,7 @@
   "hero.pill": "v1.8.9: leave full screen with the mouse · Dolby Vision compression colours fixed · video information on right-click",
   "hero.t1": "One player.",
   "hero.t2": "Six tools in one.",
-  "hero.sub": "Generates and translates subtitles with AI, sharpens picture and sound, merges, splits and compresses videos, repairs broken files and plays Dolby Vision out of the box. Everything runs on your own PC, with no online service.",
+  "hero.sub": "Generates and translates subtitles with AI, sharpens picture and sound, merges, splits and compresses videos, repairs broken files and plays Dolby Vision videos in the right colours. Everything runs on your own PC, with no online service.",
   "hero.cta": "Download free for Windows",
   "hero.more": "See what it does",
   "hero.m1": "Free for personal use",
@@ -164,7 +164,7 @@
   "hn.3": "Audio enhancement",
   "hn.4": "Merge, split, compress, convert",
   "hn.5": "Repair broken videos",
-  "hn.6": "Dolby Vision built in",
+  "hn.6": "Dolby Vision videos, right colours",
   "hl.eyebrow": "Highlights",
   "hl.title": "More than a player: translate, enhance, edit and repair in one app",
   "hl.1t": "AI subtitle translation while the video plays",
@@ -231,5 +231,6 @@
   "hn.3d": "Dialogue boost, night mode, surround, volume up to 200%",
   "hn.4d": "Compress to H.265 / AV1; the original video is never changed",
   "hn.5d": "Files that will not open or freeze halfway: check first, then repair",
-  "hn.6d": "Profile 5 opens in the right colours, with no plugin to install"
+  "hn.6d": "Profile 5 opens in the right colours, with no plugin to install",
+  "foot.tm": "Dolby and Dolby Vision are trademarks of Dolby Laboratories. Navo Player is not affiliated with, certified by or endorsed by Dolby Laboratories."
 }

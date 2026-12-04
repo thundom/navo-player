@@ -257,6 +257,7 @@ details p { color: var(--dim); margin-top: 10px; font-size: 15px; max-width: 860
 footer { margin-top: 110px; padding: 40px 0 50px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 30px; justify-content: space-between; }
 footer a:hover { color: var(--fg); }
+footer .tm { flex-basis: 100%; font-size: 12px; opacity: .85; }
 
 
 /* ---------- v1.5 播放器（仿 PotPlayer）---------- */
@@ -412,7 +413,7 @@ footer a:hover { color: var(--fg); }
   <div class="wrap">
     <div class="pill reveal"><span class="dot"></span><span data-i18n="hero.pill">v1.8.9 全屏可用鼠标退出 · 杜比视界压缩颜色修复 · 右键查看视频信息</span></div>
     <h1 class="reveal"><span class="h1-brand" data-i18n="hero.brand">快译全能播放器 Navo Player · AI 翻译字幕的全能视频播放器</span><span data-i18n="hero.t1">一个播放器，</span><br><span class="grad" data-i18n="hero.t2">顶六个软件</span></h1>
-    <p class="sub reveal" data-i18n="hero.sub">AI 自动生成并翻译字幕，增强画质和声音，合并、拆分、压缩视频，修复损坏的文件，自带杜比视界播放。全部在你自己的电脑上完成，不依赖任何网络服务。</p>
+    <p class="sub reveal" data-i18n="hero.sub">AI 自动生成并翻译字幕，增强画质和声音，合并、拆分、压缩视频，修复损坏的文件，并把杜比视界视频播成正确的颜色。全部在你自己的电脑上完成，不依赖任何网络服务。</p>
     <div class="cta reveal">
       <a class="btn primary dl-link" href="#download">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
@@ -429,7 +430,7 @@ footer a:hover { color: var(--fg); }
       <li><a href="#hl-audio"><span class="ci">🔊</span><span><b data-i18n="hn.3">音频增强</b><small data-i18n="hn.3d">对白增强、夜间模式、环绕，音量可到 200%</small></span></a></li>
       <li><a href="#hl-edit"><span class="ci">✂️</span><span><b data-i18n="hn.4">合并、拆分、压缩、转格式</b><small data-i18n="hn.4d">压成 H.265 / AV1，原视频不会被改动</small></span></a></li>
       <li><a href="#hl-repair"><span class="ci">🛠️</span><span><b data-i18n="hn.5">修复损坏的视频</b><small data-i18n="hn.5d">打不开、播到一半卡住的文件，先检查再修复</small></span></a></li>
-      <li><a href="#hl-dolby"><span class="ci">🌈</span><span><b data-i18n="hn.6">自带杜比视界播放</b><small data-i18n="hn.6d">Profile 5 打开就是正确的颜色，不用装插件</small></span></a></li>
+      <li><a href="#hl-dolby"><span class="ci">🌈</span><span><b data-i18n="hn.6">杜比视界视频，颜色正确</b><small data-i18n="hn.6d">Profile 5 打开就是正确的颜色，不用装插件</small></span></a></li>
     </ul>
 
     <div class="stage reveal">
@@ -712,6 +713,7 @@ footer a:hover { color: var(--fg); }
     <div>© 2026 <span data-i18n="brand">快译全能播放器</span> ·<span data-i18n="foot.lic">仅限个人非商业使用</span></div>
     <div data-i18n="foot.oss">基于开源项目：whisper.cpp · Whisper.net · llama.cpp · 腾讯混元 Hy-MT2 · mpv · FFmpeg · Silero VAD（各组件遵循其自身的开源许可）</div>
     <div><a id="ghLink" href="https://github.com/thundom/navo-player">GitHub</a> · <a href="https://github.com/thundom/navo-player/releases">Releases</a><span data-donate-block> · <a data-donate href="https://buymeacoffee.com/navoplayer" target="_blank" rel="noopener"><span data-i18n="don.foot">支持作者</span> ♥</a></span></div>
+    <div class="tm" data-i18n="foot.tm">Dolby、Dolby Vision 和杜比视界是杜比实验室（Dolby Laboratories）的商标。本软件与杜比实验室没有关联，未经其认证或授权。</div>
   </div>
 </footer>
 
