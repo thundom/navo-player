@@ -1,2 +1,6 @@
 /en / 301
 /en/ / 301
+/download https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe 302
+/download/ https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe 302
+/download/emby https://github.com/thundom/navo-player/releases/latest/download/Emby.AISubtitles.zip 302
+/download/emby/ https://github.com/thundom/navo-player/releases/latest/download/Emby.AISubtitles.zip 302
