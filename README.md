@@ -26,7 +26,7 @@ It is free for personal use. There are no ads, no account and no subscription.
 
 | | File | Notes |
 |---|---|---|
-| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.8.9, about 140 MB |
+| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.9.0, about 140 MB |
 | Emby plugin | [`Emby.AISubtitles.zip`](https://github.com/thundom/navo-player/releases/latest/download/Emby.AISubtitles.zip) | v1.2.0, for Linux / Docker / NAS / Windows |
 | Checksums | [`SHA256SUMS.txt`](https://github.com/thundom/navo-player/releases/latest/download/SHA256SUMS.txt) | SHA-256 of the files above |
 
@@ -34,7 +34,7 @@ It is free for personal use. There are no ads, no account and no subscription.
 
 The installer contains the player and both AI engines. The models that suit your hardware are downloaded the first time you use them. Later versions install in one click from **About / Check for updates…** inside the app.
 
-**Latest: [v1.8.9](https://github.com/thundom/navo-player/releases/tag/v1.8.9).** Full screen can be left with the mouse: move it to the very top of the screen and the title bar appears, with an **Exit full screen** button at the top right. Fixed: compressing a Dolby Vision Profile 5 video in **Video tools** gave a grey-green picture; the colours are now converted to HDR10 before encoding (needs a graphics card with Vulkan). Since 1.8.8, right-clicking the picture shows **Video information**, and the recent videos on the start screen can be turned off.
+**Latest: [v1.9.0](https://github.com/thundom/navo-player/releases/tag/v1.9.0).** Subtitles can now be translated into 11 languages: Japanese, Korean, French, German, Spanish, Italian, Portuguese and Russian join Simplified Chinese, Traditional Chinese and English. Choose the language under **Translate to** in the main menu, in **Subtitle rules** in the settings, or in the first-start wizard. The subtitle rules follow the chosen language. Settings no longer need a Save button: they are saved when the settings window is closed. Subtitle files in the new languages next to a video (for example `.ja.srt`, `.fra.srt`) are recognised as existing subtitles.
 
 ## Highlights
 
@@ -42,7 +42,7 @@ The installer contains the player and both AI engines. The models that suit your
 
 Open a video that has no subtitles and start watching. The first subtitles appear within seconds, and about three minutes stay buffered ahead of the playhead, so seeking does not mean waiting. A whole film, or a whole folder of videos, can also be done in advance.
 
-- **Recognises nearly 100 languages.** Whisper speech recognition detects the language from the audio by itself: English, Japanese, Korean, French, German, Spanish, Russian, Thai, Vietnamese and more. The translation goes into Simplified Chinese, Traditional Chinese or English.
+- **Recognises nearly 100 languages.** Whisper speech recognition detects the language from the audio by itself: English, Japanese, Korean, French, German, Spanish, Russian, Thai, Vietnamese and more. The translation goes into one of 11 languages: Simplified Chinese, Traditional Chinese, English, Japanese, Korean, French, German, Spanish, Italian, Portuguese or Russian.
 - **Runs locally, with no online service.** Recognition and translation both happen on your PC. Nothing is uploaded, and it works offline.
 - **Subtitles are built into the video file.** The translation and the original are written into the `.mkv` / `.mp4` / `.mov` as subtitle tracks that can be switched on and off. Picture and sound are left exactly as they were.
 - **Copy the file anywhere and the subtitles still work.** Because the subtitles are inside the video file, PotPlayer, VLC, Emby or Plex show them on another computer, an external drive or a NAS. Other formats get a `name.language.srt` file next to the video.
