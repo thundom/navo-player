@@ -98,6 +98,9 @@ swap(/<a class="lang" id="langBtn"[^>]*>[^<]*<\/a>/, `<a class="lang" id="langBt
 en = en.replace(/\b(src|href)="\.\.\/([^"]+)"/g, (all, a, p) => `${a}="${p}"`);
 en = en.replace(/url\("\.\.\/logo\.svg"\)/g, `url("logo.svg")`);
 if (/"\.\.\//.test(en.replace(/<script[\s\S]*?<\/script>/g, ""))) throw new Error("a ../ path is left in the English page");
+// the Chinese page asks the Store for its Chinese listing; the English page leaves the language to the Store
+if (!/apps\.microsoft\.com\/detail\/\w+\?hl=zh-CN"/.test(en)) throw new Error("no Store link with ?hl=zh-CN in the Chinese page");
+en = en.replace(/(apps\.microsoft\.com\/detail\/\w+)\?hl=zh-CN"/g, (all, a) => a + '"');
 en = withDonate(withJsonLd(en, "en"), "en");
 
 const unused = Object.keys(EN).filter(k => !used.has(k) && !/^(meta|lang)\./.test(k));
