@@ -30,6 +30,8 @@ It is free for personal use. There are no ads, no account and no subscription.
 | Emby plugin | [`Emby.AISubtitles.zip`](https://github.com/thundom/navo-player/releases/latest/download/Emby.AISubtitles.zip) | v1.2.0, for Linux / Docker / NAS / Windows |
 | Checksums | [`SHA256SUMS.txt`](https://github.com/thundom/navo-player/releases/latest/download/SHA256SUMS.txt) | SHA-256 of the files above |
 
+The desktop app can also be installed from the [Microsoft Store](https://apps.microsoft.com/detail/9n5ttc709xvj).
+
 **Requirements:** Windows 10 or 11, 64-bit. A dedicated graphics card (NVIDIA, AMD or Intel) makes recognition faster, but it is not required.
 
 The installer contains the player and both AI engines. The models that suit your hardware are downloaded the first time you use them. Later versions install in one click from **About / Check for updates…** inside the app.
@@ -162,7 +164,7 @@ No. A CPU with 8 or more cores handles live translation. On weaker CPUs, generat
 Yes. By default they go inside `.mkv` / `.mp4` videos as switchable subtitle tracks (translation and original), which PotPlayer, VLC, mpv, Emby and Plex show directly.
 
 **How do I update?**
-Main menu → **About / Check for updates…** → **Check for updates**, then **Download and install**. You can also download the latest installer and install over the top.
+Main menu → **About / Check for updates…** → **Check for updates**, then **Download and install**. You can also download the latest installer and install over the top. The Microsoft Store version is updated by the Store automatically.
 
 **Why do Dolby Vision videos look green and purple in other players?**
 See [Dolby Vision, played in the right colours](#6-dolby-vision-played-in-the-right-colours) above.
