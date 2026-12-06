@@ -94,7 +94,10 @@ h1 .h1-brand { display: block; font-size: clamp(15px, 1.7vw, 19px); line-height:
 h1 .grad { background: linear-gradient(100deg, #5b4bff, #2f7cf6 40%, #0a9d78 70%, #e0408a); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% auto; animation: flow 8s linear infinite; }
 @keyframes flow { to { background-position: 200% center; } }
 .hero p.sub { max-width: 800px; margin: 24px auto 0; font-size: clamp(16px, 2vw, 20px); color: var(--dim); }
-.cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 38px; }
+.cta { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: 38px; }
+.cta-col { display: flex; flex-direction: column; gap: 10px; }
+.btn.store { justify-content: center; padding: 11px 20px; font-size: 14px; font-weight: 600; }
+.btn.store svg { width: 22px; height: 22px; flex: none; }
 .meta { margin-top: 18px; font-size: 13px; color: var(--dim); display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
 .meta span::before { content: "✓ "; color: var(--accent2); }
 
@@ -420,10 +423,13 @@ footer .tm { flex-basis: 100%; font-size: 12px; opacity: .85; }
     <h1 class="reveal"><span class="h1-brand" data-i18n="hero.brand">快译全能播放器 Navo Player · AI 翻译字幕的全能视频播放器</span><span data-i18n="hero.t1">一个播放器，</span><br><span class="grad" data-i18n="hero.t2">顶六个软件</span></h1>
     <p class="sub reveal" data-i18n="hero.sub">AI 自动生成并翻译字幕，增强画质和声音，合并、拆分、压缩视频，修复损坏的文件，并把杜比视界视频播成正确的颜色。全部在你自己的电脑上完成，不依赖任何网络服务。</p>
     <div class="cta reveal">
-      <a class="btn primary dl-link" href="#download">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-        <span data-i18n="hero.cta">免费下载 Windows 版</span>
-      </a>
+      <div class="cta-col">
+        <a class="btn primary dl-link" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+          <span data-i18n="hero.cta">免费下载 Windows 版</span>
+        </a>
+        <a class="btn ghost store" id="heroStore" href="https://apps.microsoft.com/detail/9n5ttc709xvj" target="_blank" rel="noopener"><svg class="ms" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8.5 7V5.8a3.5 3.5 0 0 1 7 0V7" fill="none" stroke="#3b4252" stroke-width="1.6" stroke-linecap="round"/><rect x="2.5" y="7" width="19" height="14.5" rx="2.6" fill="#1f2433"/><rect x="7.4" y="9.9" width="4.1" height="4.1" fill="#f25022"/><rect x="12.5" y="9.9" width="4.1" height="4.1" fill="#7fba00"/><rect x="7.4" y="15" width="4.1" height="4.1" fill="#00a4ef"/><rect x="12.5" y="15" width="4.1" height="4.1" fill="#ffb900"/></svg><span data-i18n="d.store">从 Microsoft Store 安装</span></a>
+      </div>
       <a class="btn ghost" href="#features"><span data-i18n="hero.more">看看能做什么</span> →</a>
     </div>
     <div class="meta reveal">
