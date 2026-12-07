@@ -4,10 +4,13 @@
 //   - cn/index.html   : only the structured data between <!-- jsonld --> and <!-- /jsonld --> is rewritten
 //   - index.html      : the same page with the texts from en.json, its own title, description and links
 //   - sitemap.xml     : both pages, dated with the day of the build
+//   - robots.txt      : allows every crawler and points at the sitemap
 const fs = require("fs"), path = require("path");
 const here = __dirname;
 const BASE = "https://navoplayer.com/";
 const REL = "https://github.com/thundom/navo-player/releases";
+const REPO = "https://github.com/thundom/navo-player";
+const STORE = "https://apps.microsoft.com/detail/9n5ttc709xvj";
 // Donation links ("support the author" under the download buttons and in the footer).
 // A page shows the line only when it has a link; with one link filled in, both pages use it.
 const DONATE = { zh: "", en: "https://buymeacoffee.com/navoplayer" };
@@ -43,7 +46,7 @@ function jsonLd(html, lang) {
   const app = {
     "@context": "https://schema.org", "@type": "SoftwareApplication",
     name: lang === "zh" ? "快译全能播放器 Navo Player" : "Navo Player",
-    alternateName: lang === "zh" ? ["Navo Player", "快译全能播放器", "边播边译"] : ["快译全能播放器"],
+    alternateName: lang === "zh" ? ["Navo Player", "NavoPlayer", "快译全能播放器", "边播边译"] : ["NavoPlayer", "快译全能播放器"],
     description: desc, url, inLanguage: lang === "zh" ? "zh-CN" : "en",
     image: BASE + "og.png", screenshot: BASE + "og.png",
     applicationCategory: "MultimediaApplication", applicationSubCategory: "Video player",
@@ -51,10 +54,24 @@ function jsonLd(html, lang) {
     downloadUrl: REL + "/latest/download/NavoPlayer-Setup.exe", releaseNotes: REL + "/tag/v" + version,
     featureList: features,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    sameAs: [REPO, STORE],
+    publisher: { "@id": BASE + "#org" },
   };
-  const site = { "@context": "https://schema.org", "@type": "WebSite", name: app.name, url, inLanguage: app.inLanguage };
+  // The brand as its own entity, tied to the pages that are already known for the name (GitHub, Microsoft Store),
+  // so that a search for "Navo Player" is read as this product and not as a misspelling of another one.
+  const org = {
+    "@context": "https://schema.org", "@type": "Organization", "@id": BASE + "#org",
+    name: "Navo Player", alternateName: ["NavoPlayer", "快译全能播放器"],
+    url: BASE, logo: BASE + "logo.png", sameAs: [REPO, STORE],
+  };
+  // name + alternateName here are what Google uses for the site name shown above the result
+  const site = {
+    "@context": "https://schema.org", "@type": "WebSite", name: "Navo Player",
+    alternateName: lang === "zh" ? ["快译全能播放器 Navo Player", "NavoPlayer", "navoplayer.com"] : ["NavoPlayer", "navoplayer.com"],
+    url, inLanguage: app.inLanguage, publisher: { "@id": BASE + "#org" },
+  };
   const faqPage = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq };
-  return [app, site, faqPage].map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n");
+  return [app, site, org, faqPage].map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n");
 }
 function withJsonLd(html, lang) {
   one(html, /<!-- jsonld -->[\s\S]*?<!-- \/jsonld -->/, "jsonld markers");
@@ -122,6 +139,11 @@ out("cn/index.html", zh);
 out("index.html", en);
 const day = new Date().toISOString().slice(0, 10);
 const alt = `<xhtml:link rel="alternate" hreflang="zh-CN" href="${BASE}cn/"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}"/><xhtml:link rel="alternate" hreflang="x-default" href="${BASE}"/>`;
+out("robots.txt", `User-agent: *
+Allow: /
+
+Sitemap: ${BASE}sitemap.xml
+`);
 out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>${BASE}</loc><lastmod>${day}</lastmod>${alt}</url>
