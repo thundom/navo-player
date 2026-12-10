@@ -26,7 +26,7 @@ It is free for personal use. There are no ads, no account and no subscription.
 
 | | File | Notes |
 |---|---|---|
-| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.9.0, about 140 MB |
+| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.9.1, about 140 MB |
 | Emby plugin | [`Emby.AISubtitles.zip`](https://github.com/thundom/navo-player/releases/latest/download/Emby.AISubtitles.zip) | v1.2.0, for Linux / Docker / NAS / Windows |
 | Checksums | [`SHA256SUMS.txt`](https://github.com/thundom/navo-player/releases/latest/download/SHA256SUMS.txt) | SHA-256 of the files above |
 
@@ -36,7 +36,7 @@ The desktop app can also be installed from the [Microsoft Store](https://apps.mi
 
 The installer contains the player and both AI engines. The models that suit your hardware are downloaded the first time you use them. Later versions install in one click from **About / Check for updates…** inside the app.
 
-**Latest: [v1.9.0](https://github.com/thundom/navo-player/releases/tag/v1.9.0).** Subtitles can now be translated into 11 languages: Japanese, Korean, French, German, Spanish, Italian, Portuguese and Russian join Simplified Chinese, Traditional Chinese and English. Choose the language under **Translate to** in the main menu, in **Subtitle rules** in the settings, or in the first-start wizard. The subtitle rules follow the chosen language. Settings no longer need a Save button: they are saved when the settings window is closed. Subtitle files in the new languages next to a video (for example `.ja.srt`, `.fra.srt`) are recognised as existing subtitles.
+**Latest: [v1.9.1](https://github.com/thundom/navo-player/releases/tag/v1.9.1).** The seek bar is quicker: a click jumps as soon as the mouse button goes down, the knob and the time go to the new place at once, and dragging shows the picture as you go. Since 1.9.0, subtitles can be translated into 11 languages: Japanese, Korean, French, German, Spanish, Italian, Portuguese and Russian join Simplified Chinese, Traditional Chinese and English. Choose the language under **Translate to** in the main menu, in **Subtitle rules** in the settings, or in the first-start wizard. The subtitle rules follow the chosen language. Settings no longer need a Save button: they are saved when the settings window is closed. Subtitle files in the new languages next to a video (for example `.ja.srt`, `.fra.srt`) are recognised as existing subtitles.
 
 ## Highlights
 
