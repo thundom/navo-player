@@ -148,5 +148,6 @@ out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>${BASE}</loc><lastmod>${day}</lastmod>${alt}</url>
   <url><loc>${BASE}cn/</loc><lastmod>${day}</lastmod>${alt}</url>
+  <url><loc>${BASE}privacy/</loc><lastmod>${fs.statSync(path.join(here, "privacy/index.html")).mtime.toISOString().slice(0, 10)}</lastmod></url>
 </urlset>
 `);

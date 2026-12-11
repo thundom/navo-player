@@ -1,0 +1,7 @@
+# The copy at the project's pages.dev address (and its preview deployments) stays out of search engines;
+# navoplayer.com is the one address to index.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
