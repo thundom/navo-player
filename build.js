@@ -51,7 +51,7 @@ function jsonLd(html, lang) {
     image: BASE + "og.png", screenshot: BASE + "og.png",
     applicationCategory: "MultimediaApplication", applicationSubCategory: "Video player",
     operatingSystem: "Windows 10, Windows 11", softwareVersion: version,
-    downloadUrl: REL + "/latest/download/NavoPlayer-Setup.exe", releaseNotes: REL + "/tag/v" + version,
+    downloadUrl: STORE, installUrl: STORE, releaseNotes: REL + "/tag/v" + version,
     featureList: features,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     sameAs: [REPO, STORE],
