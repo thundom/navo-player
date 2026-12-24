@@ -51,19 +51,34 @@ Open a video that has no subtitles and start watching. The first subtitles appea
 - **Dual, translated or original in one click.** A small line of the original under each translation is useful for language learners.
 - **Subtitles you make are kept.** Stop halfway and the work is saved; next time it continues from where you were. Move or rename the video on the same PC and its subtitles are still recognised.
 
-### 2. Picture enhancement
+### 2. Private mode for shared computers
+
+Flip the switch at the right of the title bar (Ctrl+Shift+N) and the videos you watch do not show up in the play history, the playlist, the resume positions or Windows' recent files.
+
+![Navo Player with private mode on: the title bar is violet and the switch is at its right](img/private-mode-en.jpg)
+
+- **No subtitles left behind.** Generated subtitles are deleted when the video closes, and the activity log does not name the video.
+- **Works halfway through, too.** What this viewing has already recorded is taken back.
+- **What you do on purpose is kept:** favourites, screenshots, batch jobs and subtitles written into a video.
+- **Clear earlier records in one go.** "Clear history…" (Ctrl+Shift+Delete) lists what is recorded and how much of it; tick what to clear. Your video files are never touched.
+
+![The "Clear playback history" window over the player](img/clear-history-en.jpg)
+
+*Picture in the screenshots: Sintel, © Blender Foundation, CC BY 3.0.*
+
+### 3. Picture enhancement
 
 - **Smart HD:** adaptive sharpening on the graphics card, high-quality scaling and debanding in Low / Medium / High. It also works with hardware decoding.
 - **Picture presets:** Normal / Vivid / Cinema / Game, with brightness, contrast, saturation and hue to fine-tune.
 - **Black bars and aspect ratio:** automatic letterbox cropping, common ratios, zoom and flip.
 
-### 3. Audio enhancement
+### 4. Audio enhancement
 
 - **Dialogue boost / night mode:** quiet lines become clear and explosions stop being harsh.
 - **Voice boost, deep bass and surround:** a wider sound on headphones and ordinary speakers.
 - **Volume up to 200%**, and an audio delay setting to fix sound that is out of sync.
 
-### 4. Video editing: merge, split, compress, convert
+### 5. Video editing: merge, split, compress, convert
 
 **Video tools** in the main menu take care of everyday trimming and tidying. The original video is never changed.
 
@@ -72,7 +87,7 @@ Open a video that has no subtitles and start watching. The first subtitles appea
 - **Compress:** re-encode to H.265 or AV1 for a much smaller file at the same clarity.
 - **Convert:** changing only the container needs no re-encoding and is quick.
 
-### 5. Repair broken video files
+### 6. Repair broken video files
 
 For videos from an interrupted download or recording that will not open, freeze halfway or show a garbled picture.
 
@@ -83,7 +98,7 @@ For videos from an interrupted download or recording that will not open, freeze 
 
 Parts whose data is really gone cannot be brought back.
 
-### 6. Dolby Vision, played in the right colours
+### 7. Dolby Vision, played in the right colours
 
 Dolby Vision Profile 5 videos (common in streaming sources) store colour in their own way (IPT-PQ-C2). A player that does not support it shows the numbers as ordinary HDR, so the whole picture turns green and purple. Navo Player restores the colours from the Dolby Vision data in the file.
 

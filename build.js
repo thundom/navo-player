@@ -113,6 +113,8 @@ swap(/<a class="lang-hint"[^>]*>[^<]*<\/a>/, `<a class="lang-hint" id="langHint"
 swap(/<a class="lang" id="langBtn"[^>]*>[^<]*<\/a>/, `<a class="lang" id="langBtn" href="cn/" hreflang="zh-CN" lang="zh-CN">${esc(EN["lang.switch"])}</a>`, "language link");
 // the source page sits one folder down (/cn/); the English page is at the top, next to the site's files
 en = en.replace(/\b(src|href)="\.\.\/([^"]+)"/g, (all, a, p) => `${a}="${p}"`);
+// screenshots of the program exist per language: name-zh.jpg and name-en.jpg
+en = en.replace(/(src="img\/[\w-]+)-zh\.jpg"/g, (all, a) => a + '-en.jpg"');
 en = en.replace(/url\("\.\.\/logo\.svg"\)/g, `url("logo.svg")`);
 if (/"\.\.\//.test(en.replace(/<script[\s\S]*?<\/script>/g, ""))) throw new Error("a ../ path is left in the English page");
 // the Chinese page asks the Store for its Chinese listing; the English page leaves the language to the Store
