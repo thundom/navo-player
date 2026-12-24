@@ -26,7 +26,7 @@ It is free for personal use. There are no ads, no account and no subscription.
 
 | | File | Notes |
 |---|---|---|
-| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.10.0, about 140 MB |
+| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.11.0, about 140 MB |
 | Emby plugin | [`Emby.AISubtitles.zip`](https://github.com/thundom/navo-player/releases/latest/download/Emby.AISubtitles.zip) | v1.2.0, for Linux / Docker / NAS / Windows |
 | Checksums | [`SHA256SUMS.txt`](https://github.com/thundom/navo-player/releases/latest/download/SHA256SUMS.txt) | SHA-256 of the files above |
 
@@ -36,7 +36,7 @@ The desktop app can also be installed from the [Microsoft Store](https://apps.mi
 
 The installer contains the player and both AI engines. The models that suit your hardware are downloaded the first time you use them. Later versions install in one click from **About / Check for updates…** inside the app.
 
-**Latest: [v1.10.0](https://github.com/thundom/navo-player/releases/tag/v1.10.0).** Private mode for shared computers: turn it on at the right of the title bar (Ctrl+Shift+N) and the videos you watch do not enter the play history, the playlist or the resume positions; subtitles generated meanwhile are deleted when the video closes. **Clear history** (Ctrl+Shift+Delete) lists what the player has recorded on the computer and clears what you tick. Since 1.9.2, pressing play after a video has ended plays it again from the start. Since 1.9.1, the seek bar is quicker: a click jumps as soon as the mouse button goes down, the knob and the time go to the new place at once, and dragging shows the picture as you go. Since 1.9.0, subtitles can be translated into 11 languages: Japanese, Korean, French, German, Spanish, Italian, Portuguese and Russian join Simplified Chinese, Traditional Chinese and English. Choose the language under **Translate to** in the main menu, in **Subtitle rules** in the settings, or in the first-start wizard. The subtitle rules follow the chosen language. Settings no longer need a Save button: they are saved when the settings window is closed. Subtitle files in the new languages next to a video (for example `.ja.srt`, `.fra.srt`) are recognised as existing subtitles.
+**Latest: [v1.11.0](https://github.com/thundom/navo-player/releases/tag/v1.11.0).** Speech recognition is much more accurate, with far fewer missed words in whispered and quiet dialogue. A **local network interface** lets other software, and Navo Player on another PC, translate video subtitles with this computer. Finished subtitles can be generated or translated again from the button at the bottom right. Since 1.10.0, there is a private mode for shared computers: turn it on at the right of the title bar (Ctrl+Shift+N) and the videos you watch do not enter the play history, the playlist or the resume positions; subtitles generated meanwhile are deleted when the video closes. **Clear history** (Ctrl+Shift+Delete) lists what the player has recorded on the computer and clears what you tick. Since 1.9.2, pressing play after a video has ended plays it again from the start. Since 1.9.1, the seek bar is quicker: a click jumps as soon as the mouse button goes down, the knob and the time go to the new place at once, and dragging shows the picture as you go. Since 1.9.0, subtitles can be translated into 11 languages: Japanese, Korean, French, German, Spanish, Italian, Portuguese and Russian join Simplified Chinese, Traditional Chinese and English. Choose the language under **Translate to** in the main menu, in **Subtitle rules** in the settings, or in the first-start wizard. The subtitle rules follow the chosen language. Settings no longer need a Save button: they are saved when the settings window is closed. Subtitle files in the new languages next to a video (for example `.ja.srt`, `.fra.srt`) are recognised as existing subtitles.
 
 ## Highlights
 
@@ -45,6 +45,7 @@ The installer contains the player and both AI engines. The models that suit your
 Open a video that has no subtitles and start watching. The first subtitles appear within seconds, and about three minutes stay buffered ahead of the playhead, so seeking does not mean waiting. A whole film, or a whole folder of videos, can also be done in advance.
 
 - **Recognises nearly 100 languages.** Whisper speech recognition detects the language from the audio by itself: English, Japanese, Korean, French, German, Spanish, Russian, Thai, Vietnamese and more. The translation goes into one of 11 languages: Simplified Chinese, Traditional Chinese, English, Japanese, Korean, French, German, Spanish, Italian, Portuguese or Russian.
+- **Accurate, also when people whisper.** Since 1.11, far fewer words are missed in whispered and quiet dialogue.
 - **Runs locally, with no online service.** Recognition and translation both happen on your PC. Nothing is uploaded, and it works offline.
 - **Subtitles are built into the video file.** The translation and the original are written into the `.mkv` / `.mp4` / `.mov` as subtitle tracks that can be switched on and off. Picture and sound are left exactly as they were.
 - **Copy the file anywhere and the subtitles still work.** Because the subtitles are inside the video file, PotPlayer, VLC, Emby or Plex show them on another computer, an external drive or a NAS. Other formats get a `name.language.srt` file next to the video.
@@ -111,6 +112,25 @@ Dolby Vision Profile 5 videos (common in streaming sources) store colour in thei
 - **Just play:** the colours are right as soon as the video opens, with no plugin to install.
 - **Compressing keeps the colours:** Video tools convert these videos to HDR10 first, so the result also looks right in other players and on TVs (needs a graphics card with Vulkan).
 - **Video information on right-click:** codec, resolution, frame rate, bitrate and colour at a glance.
+
+### 8. Local network interface: other software translates subtitles with this PC
+
+Turn on **Share translation** under **Settings → LAN service**. Other software and other PCs on the same network can then have this computer translate video subtitles.
+
+![The LAN service page: sharing is on, with the address for other software](img/lan-service-en.jpg)
+
+*The address in the picture is an example; the page shows your own.*
+
+- **OpenAI-compatible:** subtitle software that accepts its own API address uses `http://<this PC>:8765/v1` with any model name.
+- **Simpler for your own programs:** send the text and the target language, get the translation back.
+
+  ```bash
+  curl http://192.168.1.20:8765/v1/translate -H "Content-Type: application/json" -d '{"text":"Hello","target":"ja"}'
+  ```
+
+- **Navo Player on another PC** can translate with this computer's graphics card: choose **Navo Player on another PC** as its translation method.
+- **Speech recognition** can be shared the same way (`/v1/audio/transcriptions`).
+- **Translated on this PC** with the built-in offline model, never an online service. Sharing is off by default, and an access key can be set.
 
 ## More features
 
