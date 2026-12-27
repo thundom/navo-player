@@ -26,7 +26,7 @@ It is free for personal use. There are no ads, no account and no subscription.
 
 | | File | Notes |
 |---|---|---|
-| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.11.0, about 140 MB |
+| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.12.2, about 140 MB |
 | Emby plugin | [`Emby.AISubtitles.zip`](https://github.com/thundom/navo-player/releases/latest/download/Emby.AISubtitles.zip) | v1.2.0, for Linux / Docker / NAS / Windows |
 | Checksums | [`SHA256SUMS.txt`](https://github.com/thundom/navo-player/releases/latest/download/SHA256SUMS.txt) | SHA-256 of the files above |
 
@@ -36,7 +36,7 @@ The desktop app can also be installed from the [Microsoft Store](https://apps.mi
 
 The installer contains the player and both AI engines. The models that suit your hardware are downloaded the first time you use them. Later versions install in one click from **About / Check for updates…** inside the app.
 
-**Latest: [v1.11.0](https://github.com/thundom/navo-player/releases/tag/v1.11.0).** Speech recognition is much more accurate, with far fewer missed words in whispered and quiet dialogue. A **local network interface** lets other software, and Navo Player on another PC, translate video subtitles with this computer. Finished subtitles can be generated or translated again from the button at the bottom right. Since 1.10.0, there is a private mode for shared computers: turn it on at the right of the title bar (Ctrl+Shift+N) and the videos you watch do not enter the play history, the playlist or the resume positions; subtitles generated meanwhile are deleted when the video closes. **Clear history** (Ctrl+Shift+Delete) lists what the player has recorded on the computer and clears what you tick. Since 1.9.2, pressing play after a video has ended plays it again from the start. Since 1.9.1, the seek bar is quicker: a click jumps as soon as the mouse button goes down, the knob and the time go to the new place at once, and dragging shows the picture as you go. Since 1.9.0, subtitles can be translated into 11 languages: Japanese, Korean, French, German, Spanish, Italian, Portuguese and Russian join Simplified Chinese, Traditional Chinese and English. Choose the language under **Translate to** in the main menu, in **Subtitle rules** in the settings, or in the first-start wizard. The subtitle rules follow the chosen language. Settings no longer need a Save button: they are saved when the settings window is closed. Subtitle files in the new languages next to a video (for example `.ja.srt`, `.fra.srt`) are recognised as existing subtitles.
+**Latest: [v1.12.2](https://github.com/thundom/navo-player/releases/tag/v1.12.2).** Much faster: on our NVIDIA test PC, subtitles are made up to 2.7 times as fast with the same accuracy, and converting or compressing a video takes up to 77% less time at the same quality. The spoken language is now checked at several places in the video, so an unclear beginning no longer decides it. Since 1.11.0, speech recognition is much more accurate, with far fewer missed words in whispered and quiet dialogue, and a **local network interface** lets other software, and Navo Player on another PC, translate video subtitles with this computer. Finished subtitles can be generated or translated again from the button at the bottom right. Since 1.10.0, there is a private mode for shared computers: turn it on at the right of the title bar (Ctrl+Shift+N) and the videos you watch do not enter the play history, the playlist or the resume positions; subtitles generated meanwhile are deleted when the video closes. **Clear history** (Ctrl+Shift+Delete) lists what the player has recorded on the computer and clears what you tick. Since 1.9.2, pressing play after a video has ended plays it again from the start. Since 1.9.1, the seek bar is quicker: a click jumps as soon as the mouse button goes down, the knob and the time go to the new place at once, and dragging shows the picture as you go. Since 1.9.0, subtitles can be translated into 11 languages: Japanese, Korean, French, German, Spanish, Italian, Portuguese and Russian join Simplified Chinese, Traditional Chinese and English. Choose the language under **Translate to** in the main menu, in **Subtitle rules** in the settings, or in the first-start wizard. The subtitle rules follow the chosen language. Settings no longer need a Save button: they are saved when the settings window is closed. Subtitle files in the new languages next to a video (for example `.ja.srt`, `.fra.srt`) are recognised as existing subtitles.
 
 ## Highlights
 
@@ -46,6 +46,7 @@ Open a video that has no subtitles and start watching. The first subtitles appea
 
 - **Recognises nearly 100 languages.** Whisper speech recognition detects the language from the audio by itself: English, Japanese, Korean, French, German, Spanish, Russian, Thai, Vietnamese and more. The translation goes into one of 11 languages: Simplified Chinese, Traditional Chinese, English, Japanese, Korean, French, German, Spanish, Italian, Portuguese or Russian.
 - **Accurate, also when people whisper.** Since 1.11, far fewer words are missed in whispered and quiet dialogue.
+- **Fast.** Since 1.12, a graphics card with enough memory works on several parts of the video at once: up to 2.7 times as fast on our NVIDIA test PC, with the same accuracy.
 - **Runs locally, with no online service.** Recognition and translation both happen on your PC. Nothing is uploaded, and it works offline.
 - **Subtitles are built into the video file.** The translation and the original are written into the `.mkv` / `.mp4` / `.mov` as subtitle tracks that can be switched on and off. Picture and sound are left exactly as they were.
 - **Copy the file anywhere and the subtitles still work.** Because the subtitles are inside the video file, PotPlayer, VLC, Emby or Plex show them on another computer, an external drive or a NAS. Other formats get a `name.language.srt` file next to the video.
@@ -87,6 +88,7 @@ Flip the switch at the right of the title bar (Ctrl+Shift+N) and the videos you 
 - **Split:** by length, by size, or into equal parts.
 - **Compress:** re-encode to H.265 or AV1 for a much smaller file at the same clarity.
 - **Convert:** changing only the container needs no re-encoding and is quick.
+- **Fast with NVIDIA graphics cards:** hardware decoding and encoding work together. Since 1.12, this takes up to 77% less time on our test PC, at the same quality.
 
 ### 6. Repair broken video files
 
@@ -156,7 +158,7 @@ Reading a local file ahead of time is why the result is more accurate than live 
 
 | Hardware | Recognition speed | A whole 2-hour film |
 |---|---|---|
-| RTX 5090, large-v3-turbo model | 15–40× real time (measured) | about 3–8 min |
+| High-end NVIDIA graphics card (our test PC), large-v3-turbo model | over 100× real time (measured with 1.12) | about 1–2 min |
 | 8 GB-class graphics card | 8–15× | about 10–15 min |
 | CPU with 8 or more cores, small model | 4–10× | about 20–40 min |
 | Low-power CPU | 1–3× | 1 hour or more (generate ahead) |
