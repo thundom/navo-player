@@ -26,7 +26,7 @@ It is free for personal use. There are no ads, no account and no subscription.
 
 | | File | Notes |
 |---|---|---|
-| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.12.2, about 140 MB |
+| Windows desktop app | [`NavoPlayer-Setup.exe`](https://github.com/thundom/navo-player/releases/latest/download/NavoPlayer-Setup.exe) | v1.13.2, about 140 MB |
 | Emby plugin | [`Emby.AISubtitles.zip`](https://github.com/thundom/navo-player/releases/latest/download/Emby.AISubtitles.zip) | v1.2.0, for Linux / Docker / NAS / Windows |
 | Checksums | [`SHA256SUMS.txt`](https://github.com/thundom/navo-player/releases/latest/download/SHA256SUMS.txt) | SHA-256 of the files above |
 
@@ -36,7 +36,7 @@ The desktop app can also be installed from the [Microsoft Store](https://apps.mi
 
 The installer contains the player and both AI engines. The models that suit your hardware are downloaded the first time you use them. Later versions install in one click from **About / Check for updates…** inside the app.
 
-**Latest: [v1.12.2](https://github.com/thundom/navo-player/releases/tag/v1.12.2).** Much faster: on our NVIDIA test PC, subtitles are made up to 2.7 times as fast with the same accuracy, and converting or compressing a video takes up to 77% less time at the same quality. The spoken language is now checked at several places in the video, so an unclear beginning no longer decides it. Since 1.11.0, speech recognition is much more accurate, with far fewer missed words in whispered and quiet dialogue, and a **local network interface** lets other software, and Navo Player on another PC, translate video subtitles with this computer. Finished subtitles can be generated or translated again from the button at the bottom right. Since 1.10.0, there is a private mode for shared computers: turn it on at the right of the title bar (Ctrl+Shift+N) and the videos you watch do not enter the play history, the playlist or the resume positions; subtitles generated meanwhile are deleted when the video closes. **Clear history** (Ctrl+Shift+Delete) lists what the player has recorded on the computer and clears what you tick. Since 1.9.2, pressing play after a video has ended plays it again from the start. Since 1.9.1, the seek bar is quicker: a click jumps as soon as the mouse button goes down, the knob and the time go to the new place at once, and dragging shows the picture as you go. Since 1.9.0, subtitles can be translated into 11 languages: Japanese, Korean, French, German, Spanish, Italian, Portuguese and Russian join Simplified Chinese, Traditional Chinese and English. Choose the language under **Translate to** in the main menu, in **Subtitle rules** in the settings, or in the first-start wizard. The subtitle rules follow the chosen language. Settings no longer need a Save button: they are saved when the settings window is closed. Subtitle files in the new languages next to a video (for example `.ja.srt`, `.fra.srt`) are recognised as existing subtitles.
+**Latest: [v1.13.2](https://github.com/thundom/navo-player/releases/tag/v1.13.2).** Smart HD has an AI level for NVIDIA RTX graphics cards (RTX Video Super Resolution): low-resolution videos look clearer in full screen, also while subtitles are being generated, and an "AI HD" mark in the control bar shows when it is at work. Since 1.12.2, much faster: on our NVIDIA test PC, subtitles are made up to 2.7 times as fast with the same accuracy, and converting or compressing a video takes up to 77% less time at the same quality. The spoken language is now checked at several places in the video, so an unclear beginning no longer decides it. Since 1.11.0, speech recognition is much more accurate, with far fewer missed words in whispered and quiet dialogue, and a **local network interface** lets other software, and Navo Player on another PC, translate video subtitles with this computer. Finished subtitles can be generated or translated again from the button at the bottom right. Since 1.10.0, there is a private mode for shared computers: turn it on at the right of the title bar (Ctrl+Shift+N) and the videos you watch do not enter the play history, the playlist or the resume positions; subtitles generated meanwhile are deleted when the video closes. **Clear history** (Ctrl+Shift+Delete) lists what the player has recorded on the computer and clears what you tick. Since 1.9.2, pressing play after a video has ended plays it again from the start. Since 1.9.1, the seek bar is quicker: a click jumps as soon as the mouse button goes down, the knob and the time go to the new place at once, and dragging shows the picture as you go. Since 1.9.0, subtitles can be translated into 11 languages: Japanese, Korean, French, German, Spanish, Italian, Portuguese and Russian join Simplified Chinese, Traditional Chinese and English. Choose the language under **Translate to** in the main menu, in **Subtitle rules** in the settings, or in the first-start wizard. The subtitle rules follow the chosen language. Settings no longer need a Save button: they are saved when the settings window is closed. Subtitle files in the new languages next to a video (for example `.ja.srt`, `.fra.srt`) are recognised as existing subtitles.
 
 ## Highlights
 
@@ -71,8 +71,13 @@ Flip the switch at the right of the title bar (Ctrl+Shift+N) and the videos you 
 ### 3. Picture enhancement
 
 - **Smart HD:** adaptive sharpening on the graphics card, high-quality scaling and debanding in Low / Medium / High. It also works with hardware decoding.
+- **AI HD for NVIDIA RTX graphics cards:** the "AI" level of Smart HD enlarges the picture with the card's own RTX Video Super Resolution, with nothing to download and also while subtitles are being generated. Super Resolution has to be on in the NVIDIA App (System > Video); the player reminds you when it is off. An "AI HD" mark in the control bar shows when it is at work. Not used for HDR videos or when the picture is not enlarged.
 - **Picture presets:** Normal / Vivid / Cinema / Game, with brightness, contrast, saturation and hue to fine-tune.
 - **Black bars and aspect ratio:** automatic letterbox cropping, common ratios, zoom and flip.
+
+<p align="center"><img src="img/nvidia-vsr-compare.jpg" width="800" alt="The same picture enlarged the ordinary way and with AI HD: more detail in the hair, eyes and skin"></p>
+
+<p align="center"><sub>From a 360p video, enlarged about three times during playback. Picture: Tears of Steel © Blender Foundation, mango.blender.org, CC BY 3.0.</sub></p>
 
 ### 4. Audio enhancement
 
@@ -257,4 +262,4 @@ mpv, FFmpeg and untrunc are shipped unmodified as separate programs in the `tool
 
 ### Trademarks
 
-Dolby and Dolby Vision are trademarks of Dolby Laboratories. Navo Player is not affiliated with, certified by or endorsed by Dolby Laboratories.
+Dolby and Dolby Vision are trademarks of Dolby Laboratories. NVIDIA and RTX are trademarks of NVIDIA Corporation. Navo Player is not affiliated with, certified by or endorsed by either company.
