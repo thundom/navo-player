@@ -38,7 +38,7 @@ function jsonLd(html, lang) {
   const url = lang === "zh" ? BASE + "cn/" : BASE;
   const title = unesc(one(html, /<title>([^<]*)<\/title>/, "title")[1]);
   const desc = unesc(one(html, /<meta name="description" content="([^"]*)">/, "description")[1]);
-  const version = one(html, /data-i18n="d\.winS">v(\d+\.\d+\.\d+)/, "version in d.winS")[1];
+  const version = one(html, /data-i18n="hero\.pill">v(\d+\.\d+\.\d+)/, "version in hero.pill")[1];
   const features = [...html.matchAll(/<h3 data-i18n="hl\.\dt">([^<]*)<\/h3>/g)].map(m => unesc(m[1]));
   const faq = [...html.matchAll(/<summary data-i18n="faq\.\d+q">([\s\S]*?)<\/summary><p data-i18n="faq\.\d+[ad]">([\s\S]*?)<\/p>/g)]
     .map(m => ({ "@type": "Question", name: strip(m[1]), acceptedAnswer: { "@type": "Answer", text: strip(m[2]) } }));
